@@ -1,0 +1,15 @@
+.DS_Store
+._*
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+.env.*
+
+# Raw survey export may contain respondent PII. Keep only aggregate analysis in Git.
+expert_developer/survey/master_code.csv
+
+# Local editor/tooling noise
+.idea/
+.vscode/

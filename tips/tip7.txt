@@ -1,0 +1,1039 @@
+Absolutely — this should be positioned less like “prompting training” and more like a **new engineering operating system for agent-native software delivery**.
+
+Below is a complete curriculum for:
+
+1. **A 2-day technical/executive-engineering program**
+   Day 1 = full day of agent-first best practices, tools, repo standards, security, CI/proof, token discipline, and live project demos.
+   Day 2 morning = advanced agent systems, AutoResearch, evals, synthetic data, MCP/A2A, production guardrails.
+   Day 2 afternoon = hands-on “impossible project” enablement sprint.
+
+2. **A 2–3 hour executive sprint** for CTOs, CIOs, CDOs/CDAOs, CISOs, VP Engineering, and platform leaders.
+
+I’d brand the technical program as:
+
+# Agent-First Engineering: Building Top-5% AI Development Teams
+
+## Design anchors from the linked material
+
+The training should be anchored around one core principle: **agents are only useful at scale when the repo itself becomes machine-verifiable**. Jankurai’s thesis is exactly this: anti-vibe coding through ownership maps, proof lanes, generated-zone policy, security boundaries, rolling scores, merge witnesses, repair queues, and local evidence receipts. It explicitly maps vibe-coding failure modes into auditable controls across release readiness, web security hazards, repo rot, bad CI/Git/tooling behavior, secret sprawl, generated drift, false-green tests, UX proof gaps, and missing evidence. ([GitHub][1])
+
+JeRyu is the natural companion layer: an agent-native Git/control-plane concept where Git remains familiar, but agent actions become attributable, recoverable, evidence-producing, test-routed, and governed. Its mission is to capture, explain, test, cache, distribute, govern, and recover agent work, with primitives like impact graphs, evidence capsules, risk gates, confidence gates, and proof receipts. ([GitHub][2])
+
+The AIMakerspace curriculum contributes the AI engineering layer: agent loops, agentic RAG, multi-agent patterns, deep agents, open deep research, synthetic data generation, RAG/agent evaluation, MCP/A2A, LangGraph deployment, LLM servers, production RAG, caching, and guardrails. ([GitHub][3])
+
+The provider/tooling layer should include OpenAI Codex, Claude Code, and Cursor as first-class workflow surfaces. OpenAI’s Codex is positioned as a coding agent available across local CLI, IDE, cloud, CI/CD, and SDK workflows, with AGENTS.md support, skills, subagents, and MCP integration. ([OpenAI Developers][4]) Claude Code similarly supports codebase reading/editing/commands, CLAUDE.md memory, hooks, MCP, subagents, and cost-saving patterns like preprocessing large logs before the model sees them. ([Claude API Docs][5]) Cursor contributes Plan Mode, rules, skills, hooks, agent review, debug mode, and parallel worktree agents, all of which should be taught as operating patterns rather than “IDE tricks.” ([Cursor][6])
+
+---
+
+# Program outcomes
+
+By the end of the 2-day program, each team should leave with:
+
+1. **An agent-first repository baseline**: short root instructions, AGENTS.md/CLAUDE.md/.cursor/rules, owner map, test map, generated-zone policy, proof lanes, CI hooks, and audit output.
+2. **A practical anti-vibe-coding checklist** covering security, CI, Docker, release, Git, hooks, dependency management, generated code, contracts, DB, UX, observability, and token budgets.
+3. **A working proof culture**: no major agent-authored change merges without a mapped validation lane and evidence receipt.
+4. **A token-saving operating model**: context packs, short rules, local search, local tests, logs summarized by tools, semantic retrieval, subagents, and map-reduced research.
+5. **An agent security model**: scoped tools, MCP trust boundaries, prompt-injection defense, secrets policy, sandboxing, synthetic adversarial tests, and review gates.
+6. **A project decomposition model for impossible work**: architecture cells, proof matrix, map-reduced research, parallel agents, compatibility tests, staged release, and kill-switch criteria.
+7. **An executive-ready rollout plan**: 30/60/90-day adoption plan, governance model, metrics, and priority pilots.
+
+---
+
+# Pre-work for attendees
+
+Send this 5–7 days before training.
+
+## Required attendees
+
+Senior engineers, staff/principal engineers, tech leads, platform engineers, security engineers, DevOps/SRE, engineering managers, architects, CTO/VP Eng delegates.
+
+## Required setup
+
+Each participant should have:
+
+* Git, Docker, GitHub CLI or GitLab CLI.
+* Rust toolchain and Cargo.
+* Node/pnpm or npm.
+* Python 3.11+ and `uv`.
+* Cursor, Claude Code, and OpenAI Codex CLI or Codex access where available.
+* Access to one real repo or a sanctioned internal training repo.
+* Ability to create a branch, run tests, and modify CI in a sandbox.
+
+## Pre-work assignment
+
+Each team brings:
+
+* One “AI coding success” they want to scale.
+* One “vibe coding disaster” or risky pattern they have seen.
+* One massive project they believe is currently too large or risky.
+* Their current CI/test/release flow.
+* Their current policy for AI-generated code, if any.
+
+---
+
+# Day 1 — Agent-First Engineering Foundations
+
+**Theme:** Stop treating AI coding as chat. Start treating it as a governed, auditable, agent-native engineering system.
+
+## Day 1 agenda
+
+|        Time | Module                                             | Purpose                                                                                                                                                                                  | Hands-on output                                            |
+| ----------: | -------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------- |
+|   8:30–9:00 | Opening: The top-5% AI developer operating model   | Establish the shift from “prompt skill” to “repo + proof + agent orchestration skill.”                                                                                                   | Team self-assessment.                                      |
+|  9:00–10:15 | Agent-first repository design                      | Teach the Jankurai-style standard: ownership, proof lanes, generated zones, small files, contracts, layer boundaries.                                                                    | Draft AGENTS.md, owner map, test map, generated-zone list. |
+| 10:15–10:30 | Break                                              |                                                                                                                                                                                          |                                                            |
+| 10:30–11:45 | The anti-vibe-coding failure catalog               | Cover the full failure taxonomy: giant files, false-green tests, direct DB, handwritten contracts, prompt injection, secret sprawl, CI gaps, bad Docker, bad Git, bad release, repo rot. | Run audit/readiness scan and classify findings.            |
+| 11:45–12:30 | Token-saving and free-token offloading             | Teach context discipline: local tools before model tokens, context packs, short rules, local search, local tests, summarized logs, subagents.                                            | Create a repo context pack and token budget policy.        |
+|  12:30–1:30 | Lunch                                              |                                                                                                                                                                                          |                                                            |
+|   1:30–2:30 | OpenAI + Claude + Cursor operating patterns        | Compare Codex, Claude Code, Cursor Agent/Plan/Debug/worktrees, rules, skills, hooks, memory, subagents.                                                                                  | Same task executed through three agent workflows.          |
+|   2:30–3:30 | Proof lanes, CI, Docker, hooks, release            | Turn agent work into deterministic evidence: fast, contract, DB, web, e2e, security, observability, audit, release lanes.                                                                | Add proof lane and CI gate to training repo.               |
+|   3:30–3:45 | Break                                              |                                                                                                                                                                                          |                                                            |
+|   3:45–4:45 | Agent security and synthetic adversarial testing   | Threat model prompt injection, MCP tools, secrets, overbroad permissions, generated-code security, test poisoning, supply chain.                                                         | Build a security lane and adversarial fixture set.         |
+|   4:45–5:30 | Live demo: real-time audit + free-token offloading | Instructor shows a live repo transformation: bad repo → agent-ready repo → audit receipts → merge witness.                                                                               | Team scorecard and Day 2 project selection.                |
+
+---
+
+## Module 1: Opening — The top-5% AI developer operating model
+
+**Core message:**
+The top teams are not simply better at prompting. They have **better repo topology, better validation lanes, better tool boundaries, better context discipline, and better evidence culture**.
+
+### Teach
+
+* Why “vibe coding” fails:
+
+  * The model writes plausible code into an unstructured repo.
+  * Ownership is unclear.
+  * Tests are shallow or false-green.
+  * Files are too large for reliable agent edits.
+  * Generated files are hand-edited.
+  * Security and release checks happen too late.
+  * CI gives “green” without proving changed behavior.
+  * Chat history becomes the only record.
+* The new standard:
+
+  * **No proof, no merge.**
+  * **No receipt, no trust.**
+  * **No unbounded agent authority.**
+  * **No giant files for agent editing.**
+  * **No generated drift.**
+  * **No public API change without contract proof.**
+  * **No security-sensitive change without a security lane.**
+
+### Exercise
+
+Teams score their current repo against seven dimensions:
+
+1. Agent instructions.
+2. Ownership boundaries.
+3. File size and decomposition.
+4. Proof lanes.
+5. CI/security/release.
+6. Token/context discipline.
+7. Agent governance.
+
+---
+
+## Module 2: Agent-first repository design
+
+This is the heart of Day 1.
+
+### Teach
+
+Use the Jankurai standard as the reference operating model:
+
+* Root instructions should be short and route agents to durable policy.
+* `agent/owner-map.json` maps changed paths to ownership.
+* `agent/test-map.json` maps changed paths to validation.
+* `agent/generated-zones.toml` protects generated artifacts.
+* `agent/proof-lanes.toml` defines repeatable validation lanes.
+* `target/jankurai/` or equivalent stores volatile proof artifacts.
+* CI emits JSON/Markdown/SARIF-style evidence.
+* Release claims require version, changelog, artifact integrity, rollback, SBOM/provenance, and green lanes.
+* File size is treated as an agent reliability constraint, not merely a style preference. Jankurai’s standard gives explicit targets and hard maxes for Rust, TypeScript, Python exceptions, SQL migrations, and agent docs. ([GitHub][7])
+
+### Practical file-size standard to teach
+
+Use this as the training norm:
+
+| Artifact                      |     Target |  Hard max | Refactor trigger                      |
+| ----------------------------- | ---------: | --------: | ------------------------------------- |
+| Rust domain file              |   ~220 LOC |   350 LOC | Split by invariant/state/value object |
+| Rust application file         |   ~250 LOC |   400 LOC | Split by command/use case             |
+| Rust adapter file             |   ~250 LOC |   450 LOC | Split by external system/table        |
+| TypeScript React component    |   ~180 LOC |   280 LOC | Split view/state/generated-client use |
+| TypeScript helper/hook        |   ~120 LOC |   220 LOC | Split by responsibility               |
+| Python AI/data exception file |   ~180 LOC |   300 LOC | Split model I/O/eval/transform        |
+| SQL migration                 |   ~180 LOC |   350 LOC | Split semantic migration steps        |
+| Agent instruction doc         | ~100 lines | 180 lines | Move detail into linked docs          |
+
+### Lab
+
+Each team creates:
+
+```text
+AGENTS.md
+CLAUDE.md
+.cursor/rules/
+agent/
+  JANKURAI_STANDARD.md
+  owner-map.json
+  test-map.json
+  generated-zones.toml
+  proof-lanes.toml
+docs/
+  decisions/
+  exceptions/
+  runbooks/
+```
+
+### Deliverable
+
+A minimal agent-first repo scaffold.
+
+---
+
+## Module 3: The anti-vibe-coding failure catalog
+
+### Teach the full pitfall map
+
+Organize pitfalls into ten families:
+
+| Family           | Common failures                                                    | Required control                                                 |
+| ---------------- | ------------------------------------------------------------------ | ---------------------------------------------------------------- |
+| Context/setup    | No AGENTS.md, stale docs, giant root prompts, pasted logs          | Short router docs, context packs, source-of-truth order          |
+| Ownership        | Domain logic in UI, direct DB in wrong layer, unclear owners       | Owner map, dependency direction, layer rules                     |
+| File structure   | God files, junk drawers, duplicate behavior                        | LOC caps, behavior-named modules, no `misc/common/helpers` dumps |
+| Proof            | False-green tests, skipped tests, snapshot-only tests              | Test map, proof lanes, behavior assertions                       |
+| Contracts        | Handwritten DTOs, stale clients, generated drift                   | Generated contracts, contract lane, generated-zone policy        |
+| Security         | Prompt injection, secrets, broad MCP tools, unsafe generated code  | Security lane, secret scanning, scoped tool permissions          |
+| CI/Docker        | Unpinned actions/images, nonblocking scans, hidden install scripts | CI hardening, Docker proof, SBOM/provenance                      |
+| Git/hooks        | Broad staging, bypass-friendly hooks, destructive automation       | Agent-first Git policy, scoped hooks, receipts                   |
+| Release          | Mutable latest-only artifacts, no rollback, no checksums           | Release gate, versioning, changelog, provenance                  |
+| UX/observability | Typecheck treated as UX proof, no traces, no screenshots           | Browser traces, ARIA/a11y evidence, structured errors            |
+
+Jankurai’s failure catalog explicitly includes security/agency, business truth, contracts/data truth, verification/rendered UX, context/setup, and maintainability entropy as high-level risk categories. ([GitHub][7])
+
+### Lab
+
+Teams audit a repo and produce:
+
+* Top 10 vibe-coding risks.
+* Which ones block merge.
+* Which ones are advisory.
+* Which ones need exceptions.
+* Which ones need a new proof lane.
+
+---
+
+## Module 4: Token-saving and free-token offloading
+
+This module should be a major differentiator.
+
+### Teach
+
+The best AI coders do **not** spend tokens on things tools can do for free or cheaply.
+
+#### Token-saving principles
+
+1. **Ask tools first, models second.**
+
+   * `rg`, `fd`, `jq`, `cargo test`, `pnpm test`, `git diff`, `gh`, linters, typecheckers, AST tools.
+2. **Never paste giant logs.**
+
+   * Use hooks/scripts to extract failures, stack traces, changed files, relevant lines.
+3. **Keep root instructions short.**
+
+   * Put durable detail in linked docs.
+4. **Use context packs.**
+
+   * Give the model the changed files, owner, proof lane, test failures, and relevant decisions — not the whole repo.
+5. **Use generated maps.**
+
+   * Dependency graph, test map, ownership map, API contract map.
+6. **Use local/private models where appropriate.**
+
+   * AIMakerspace’s local agentic RAG flow uses Ollama/local models and local embeddings, explicitly calling out privacy and no API costs. ([GitHub][8])
+7. **Use subagents to reduce main-context bloat.**
+
+   * Claude Code subagents are designed to run side tasks in their own context and return summaries. ([Claude API Docs][9])
+8. **Use skills/rules appropriately.**
+
+   * Cursor distinguishes always-on rules from dynamically loaded skills, helping keep context clean. ([Cursor][6])
+9. **Use test selection and proof reuse.**
+
+   * JeRyu’s VTI/smart test selection is designed to map changes to the smallest conservative validation plan with proof receipts. ([GitHub][2])
+10. **Use hooks to preprocess expensive context.**
+
+* Anthropic’s Claude Code docs explicitly describe custom hooks that preprocess large logs, reducing huge context into concise error-focused input. ([Claude API Docs][10])
+
+### Live demo
+
+Instructor shows the same task two ways:
+
+**Bad way:**
+Paste a 12,000-line log and ask the model to debug.
+
+**Good way:**
+Run:
+
+```bash
+rg -n "ERROR|panic|failed|traceback" logs/ > target/agent/failure-extract.txt
+cargo test -q 2> target/agent/test-stderr.txt
+git diff --stat > target/agent/diff-stat.txt
+jankurai context-pack . --changed src/foo.rs --max-tokens 6000 \
+  --out target/jankurai/context-pack.json \
+  --md target/jankurai/context-pack.md
+```
+
+Then give the agent only the extracted evidence.
+
+### Lab
+
+Teams create a **Token Budget Policy**:
+
+```text
+- Max prompt context for routine bug: 6k tokens.
+- Max prompt context for feature: 12k tokens.
+- Logs must be summarized before model input.
+- Agent must run local search before asking for file dumps.
+- Every long task gets a context pack.
+- Every subagent returns summary + evidence paths, not raw transcript.
+```
+
+---
+
+## Module 5: OpenAI + Claude + Cursor operating patterns
+
+### Teach
+
+This should be practical and tool-specific.
+
+#### Cursor
+
+Use Cursor for:
+
+* Plan Mode before large changes.
+* Rules for always-on repo guidance.
+* Skills for repeatable workflows.
+* Hooks for security, formatting, and automatic checks.
+* Debug Mode for evidence-driven bug hunts.
+* Parallel worktree agents for solution diversity.
+* Agent Review/Bugbot-style review for proposed diffs.
+
+Cursor’s Plan Mode researches the codebase, asks clarifying questions, creates a detailed plan with file paths/code references, and waits for approval before building. Cursor also supports rules, skills, hooks, TDD workflows, agent review, debug mode, and parallel worktree agents. ([Cursor][6])
+
+#### Claude Code
+
+Use Claude Code for:
+
+* Deep repo work in terminal.
+* CLAUDE.md-based project memory.
+* Hooks for lifecycle control.
+* Subagents for side research.
+* MCP tool integration.
+* Long-running implementation loops with explicit stop criteria.
+
+Claude Code can read/edit code, run commands, use project memory, connect through MCP, and run hooks at lifecycle events. ([Claude API Docs][5])
+
+#### OpenAI Codex
+
+Use Codex for:
+
+* Local CLI coding.
+* Cloud delegation.
+* AGENTS.md-driven project instructions.
+* Skills.
+* Subagents.
+* CI/CD or SDK-backed workflows.
+* MCP integration with other agents/tools.
+
+Codex is documented as OpenAI’s coding agent across CLI, IDE, cloud, web/mobile, CI/CD, and SDK workflows; it also supports AGENTS.md, skills, subagents, and an MCP path for integration with the Agents SDK. ([OpenAI Developers][4])
+
+### Lab
+
+Same task, three workflows:
+
+1. Cursor Plan Mode creates the plan.
+2. Claude Code implements with hooks and proof lane.
+3. Codex reviews/refactors with AGENTS.md constraints.
+
+Teams compare:
+
+* Quality.
+* Token use.
+* Diff size.
+* Test evidence.
+* Security posture.
+* Recovery if the agent goes wrong.
+
+---
+
+## Module 6: Proof lanes, CI, Docker, hooks, release
+
+### Teach
+
+Use the Jankurai lane model:
+
+| Lane            | Purpose                                        |
+| --------------- | ---------------------------------------------- |
+| `fast`          | Deterministic local proof under ~2 minutes     |
+| `contract`      | API/schema compatibility                       |
+| `db`            | Migrations, constraints, rollback, isolation   |
+| `web`           | Component behavior and rendered UX             |
+| `e2e`           | Critical browser journeys                      |
+| `security`      | Secrets, dependencies, SAST, SBOM, unsafe code |
+| `observability` | Traces, request IDs, structured errors         |
+| `audit`         | Repository standard enforcement                |
+| `release`       | Full merge/release gate                        |
+
+Jankurai requires lane routing through `agent/test-map.json`, local proof, and reporting skipped lanes with reasons. ([GitHub][7])
+
+### Lab
+
+Teams implement a basic lane map:
+
+```json
+{
+  "apps/web/**": ["fast", "web", "security"],
+  "apps/api/**": ["fast", "contract", "security", "observability"],
+  "crates/domain/**": ["fast"],
+  "contracts/**": ["contract", "fast"],
+  "db/migrations/**": ["db", "security"],
+  "ops/**": ["security", "audit"],
+  ".github/workflows/**": ["security", "audit"]
+}
+```
+
+Then wire a CI job:
+
+```yaml
+name: Agent Proof
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: jeppsontaylor/Jankurai@v0.8.12
+        with:
+          mode: advisory
+```
+
+Jankurai’s GitHub Action example emits repo score, Markdown summary, SARIF, summary, and repair queue artifacts. ([GitHub][1])
+
+---
+
+## Module 7: Agent security and synthetic adversarial testing
+
+### Teach
+
+The security curriculum should cover:
+
+* Prompt injection against repo docs, issue text, logs, PR comments, MCP resources.
+* Overbroad tool permissions.
+* Secret leakage through transcripts, fixtures, `.env`, logs, screenshots.
+* MCP supply-chain risk.
+* Dangerous shell commands.
+* Generated code that touches auth, input validation, crypto, filesystem, deserialization, logging.
+* Dependency spray.
+* CI bypass.
+* Release automation that mutates tags or publishes unproven artifacts.
+* Human approval gates for sensitive tool calls.
+
+Anthropic’s MCP documentation warns that third-party MCP servers should be trusted carefully, especially servers that fetch untrusted content, because they can expose users to prompt-injection risk. ([Claude API Docs][11]) OpenAI’s Agents SDK supports guardrails for input, output, and tool invocations, while tracing records generations, tool calls, handoffs, guardrails, and custom events. ([OpenAI GitHub][12])
+
+### Lab
+
+Teams create:
+
+1. A malicious issue/README fixture.
+2. A prompt-injection test.
+3. A secret-scanning check.
+4. A tool-permission allowlist.
+5. A human-approval rule for destructive commands.
+6. A security proof receipt.
+
+---
+
+# Day 2 Morning — Advanced Agent Systems and Production AI Engineering
+
+**Theme:** Move from safe agent-assisted coding to ambitious, production-grade agent systems.
+
+## Day 2 morning agenda
+
+|        Time | Module                                       | Purpose                                                                                              | Hands-on output                      |
+| ----------: | -------------------------------------------- | ---------------------------------------------------------------------------------------------------- | ------------------------------------ |
+|   8:30–9:15 | Agent loops, agentic RAG, and graph thinking | Teach ReAct, StateGraph, tools, memory, routing, HITL.                                               | Draw graph for a team workflow.      |
+|  9:15–10:00 | Multi-agent and deep-agent systems           | Teach supervisor, handoffs, subagents, skills, long-term memory, context isolation.                  | Multi-agent architecture sketch.     |
+| 10:00–10:15 | Break                                        |                                                                                                      |                                      |
+| 10:15–11:00 | AutoResearch and map-reduced research        | Teach research decomposition, evidence packets, reviewer agents, source-grounded synthesis.          | AutoResearch packet template.        |
+| 11:00–11:45 | Synthetic data, evals, and benchmark loops   | Teach synthetic test generation, RAGAS-style metrics, agent goal/tool-call evals, adversarial cases. | Synthetic eval set for team project. |
+| 11:45–12:30 | MCP/A2A, deployment, guardrails, caching     | Teach tool protocols, OAuth, LangGraph deploy, LLM servers, production RAG, caching, guardrails.     | Safe tool integration plan.          |
+
+---
+
+## Module 8: Agent loops, agentic RAG, and graph thinking
+
+### Teach
+
+Use AIMakerspace’s agent-loop and agentic-RAG foundations:
+
+* Dependencies and environment discipline.
+* LangChain/LangGraph primitives.
+* Agent loop.
+* Tool creation.
+* RAG tool creation.
+* Middleware.
+* Agentic RAG with retrieval controlled by the agent.
+* Human-in-the-loop before tools.
+
+AIMakerspace’s agent-loop session covers dependencies, environment variables, LangChain core concepts, agent loop, custom tools, document loading/chunking, Qdrant, RAG tools, middleware, and agentic RAG. ([GitHub][13]) Its agentic RAG session covers LangGraph state, nodes, edges, ReAct agents, tools, Qdrant/local embeddings, memory, and HITL interrupts. ([GitHub][8])
+
+### Lab
+
+Teams draw a graph for one internal engineering workflow:
+
+```text
+Issue intake
+  -> repo context retrieval
+  -> risk classification
+  -> implementation plan
+  -> human approval
+  -> agent implementation
+  -> proof lane
+  -> review
+  -> merge witness
+```
+
+---
+
+## Module 9: Multi-agent and deep-agent systems
+
+### Teach
+
+Do not teach “multi-agent” as a default. Teach it as a tool for complexity isolation.
+
+Use multi-agent when:
+
+* Different expertise is genuinely required.
+* Context would otherwise overwhelm a single session.
+* Work can be partitioned into independent evidence packets.
+* A supervisor/reviewer can resolve conflicts.
+* There are explicit stop conditions.
+
+Avoid multi-agent when:
+
+* One agent with a strong plan and tests can do the job.
+* Agents will duplicate work.
+* There is no proof lane.
+* The team cannot review merged outputs.
+
+AIMakerspace’s multi-agent module covers supervisor agents, handoffs, specialist agents, context engineering, debugging with LangSmith, and the warning to start simple and add complexity only when needed. ([GitHub][14]) Its deep-agent module covers planning with todo lists, context management with file systems, subagent spawning, long-term memory, skills, and complete deep-agent systems. ([GitHub][15])
+
+### Lab
+
+Teams build a multi-agent design for engineering work:
+
+```text
+Supervisor Agent
+  - owns task decomposition and merge readiness
+
+Research Agent
+  - gathers docs, prior art, compatibility constraints
+
+Implementation Agent
+  - writes scoped changes only
+
+Test Agent
+  - creates/updates tests and proof lanes
+
+Security Agent
+  - scans for secrets, injection, auth, supply chain
+
+Reviewer Agent
+  - checks diff against acceptance criteria
+```
+
+---
+
+## Module 10: AutoResearch and map-reduced research
+
+### Teach
+
+AutoResearch should be taught as **structured research, not “ask the model to browse.”**
+
+A good AutoResearch run produces:
+
+```text
+research/
+  00-question.md
+  01-source-plan.md
+  shards/
+    protocol-compatibility.md
+    storage-engine.md
+    performance.md
+    security.md
+    migration-risk.md
+    competitor-implementations.md
+  evidence/
+    citations.json
+    source-notes.md
+  synthesis/
+    findings.md
+    decision-matrix.md
+    risks.md
+    implementation-recommendations.md
+```
+
+### Map-reduce pattern for massive engineering projects
+
+1. **Map phase**
+
+   * Split problem into independent cells.
+   * Assign each cell a research agent.
+   * Require source-backed findings.
+   * Require “unknowns” and “risk flags.”
+   * Produce concise evidence packets.
+
+2. **Reduce phase**
+
+   * Combine findings into architecture decisions.
+   * Resolve contradictions.
+   * Rank risk.
+   * Produce implementation plan.
+   * Produce proof matrix.
+
+3. **Verify phase**
+
+   * Independent reviewer agents attack assumptions.
+   * Security agent threat-models.
+   * Test agent turns risks into tests.
+   * Human leads approve architecture.
+
+4. **Execute phase**
+
+   * Parallel agents work in scoped worktrees.
+   * Every shard has owner, lane, acceptance criteria.
+   * Merge only with evidence receipts.
+
+AIMakerspace’s Open DeepResearch module provides the natural training reference for deep research implementation with LangGraph. ([GitHub][16])
+
+---
+
+## Module 11: Synthetic data, evals, and benchmark loops
+
+### Teach
+
+Synthetic data is not only for RAG. For engineering teams, it is useful for:
+
+* Regression tests.
+* Edge-case generation.
+* Authz/isolation negative cases.
+* Prompt-injection fixtures.
+* API compatibility examples.
+* Migration backfill examples.
+* UI a11y and form-state cases.
+* Performance distributions.
+* Fuzz-seed generation.
+* Agent tool-call evaluation.
+
+AIMakerspace’s synthetic data module teaches RAGAS synthetic data generation, loading data into LangSmith datasets, evaluating a RAG chain, modifying the pipeline, and re-evaluating. It also includes an advanced Evol-Instruct-style graph approach with simple, multi-context, and reasoning evolutions. ([GitHub][17]) Its evaluation module covers RAG synthetic data generation, RAGAS metrics, agent graph evaluation, tool-call accuracy, agent goal accuracy, and topic adherence. ([GitHub][18])
+
+### Lab
+
+Teams create a synthetic eval set for their impossible project:
+
+```json
+[
+  {
+    "id": "authz-negative-001",
+    "scenario": "user tries to access another tenant's record",
+    "expected": "403 with stable reason code",
+    "lane": "security",
+    "owner": "crates/application/authz"
+  },
+  {
+    "id": "migration-rollback-001",
+    "scenario": "destructive migration fails halfway",
+    "expected": "rollback plan documented and tested",
+    "lane": "db",
+    "owner": "db/migrations"
+  }
+]
+```
+
+---
+
+## Module 12: MCP/A2A, deployment, guardrails, caching
+
+### Teach
+
+Production agent systems need safe tool interfaces.
+
+Cover:
+
+* MCP servers as controlled tool/resource surfaces.
+* OAuth and authentication for tool servers.
+* A2A for agent-to-agent collaboration.
+* Tool allowlists and per-tool permissions.
+* Human approval for sensitive operations.
+* Tool-call logging.
+* Guardrails for input/output/tool calls.
+* Caching to reduce cost and latency.
+* Local LLM servers and private/offline workflows.
+* Deployment manifests.
+* Observability/tracing.
+
+AIMakerspace’s MCP/A2A module covers MCP servers with OAuth authentication, client integration, tool testing, and the question of why OAuth matters for AI tool exposure. ([GitHub][19]) Its LangGraph deployment module covers serving agent graphs locally, testing the served graph, using LangSmith Studio, registering graphs in `langgraph.json`, and optional MCP integration. ([GitHub][20]) Its production RAG/guardrails module covers production RAG, LangGraph integration, guardrails, caching, Dockerized local apps, and semantic/e2e caching. ([GitHub][21])
+
+---
+
+# Day 2 Afternoon — Impossible Project Enablement Sprint
+
+**Theme:** Teams leave with a safe, concrete plan to attack something previously considered too big, too risky, or too ambiguous.
+
+This is where the program becomes transformative.
+
+## Day 2 afternoon agenda
+
+|      Time | Module                                 | Purpose                                                                         | Output                     |
+| --------: | -------------------------------------- | ------------------------------------------------------------------------------- | -------------------------- |
+| 1:30–2:00 | Select the impossible project          | Choose one major project per team. Define why it is hard.                       | Project charter.           |
+| 2:00–2:45 | Decompose with map-reduce architecture | Split into research, architecture, implementation, proof, release cells.        | Work breakdown map.        |
+| 2:45–3:30 | Build the proof matrix                 | Define tests, benchmarks, synthetic data, compatibility, CI, release gates.     | Proof matrix.              |
+| 3:30–3:45 | Break                                  |                                                                                 |                            |
+| 3:45–4:30 | Parallel agent execution plan          | Assign agents, worktrees, permissions, context packs, stop rules, review gates. | Agent execution model.     |
+| 4:30–5:15 | 30/60/90-day roadmap                   | Convert the impossible project into staged delivery.                            | Roadmap + risk register.   |
+| 5:15–5:30 | Readout                                | Team presents plan and receives critique.                                       | Final commitment artifact. |
+
+---
+
+## Impossible project examples
+
+Use examples that feel enormous:
+
+* 100% Rust Kafka-compatible replacement.
+* Legacy monolith extraction.
+* Full test suite resurrection.
+* Rewrite Python data service into Rust/TypeScript/Postgres architecture.
+* Agent-native CI/CD migration.
+* Multi-tenant authz hardening.
+* Production RAG system with evals, caching, and guardrails.
+* Large-scale dependency/security remediation.
+* Browser UX regression-proofing across critical flows.
+* API contract migration across dozens of teams.
+
+---
+
+## The “Rust Kafka replacement” showcase
+
+This is an ideal live project demo because it forces participants to see how impossible work becomes possible only when decomposed into proof-bearing cells.
+
+### Show the unsafe way
+
+```text
+Prompt: Build me a Kafka replacement in Rust.
+Result: plausible code, weak protocol coverage, no compatibility matrix,
+no performance proof, no migration story, no release gate.
+```
+
+### Show the agent-first way
+
+```text
+Mission:
+  Build a Kafka-compatible Rust log broker for defined workloads.
+
+Constraints:
+  - Protocol compatibility is scoped by version and feature.
+  - No production claim without compatibility tests.
+  - Storage engine, networking, consumer groups, transactions,
+    admin APIs, observability, security, and migration are separate cells.
+  - Every cell has owner, proof lane, benchmark, and release criteria.
+
+First milestone:
+  Metadata + produce/fetch subset + local integration test + benchmark harness.
+
+Not in scope yet:
+  Full transactional semantics, all admin APIs, all historical protocol versions.
+```
+
+### Break it into cells
+
+| Cell                       | Owner               | Proof                                        |
+| -------------------------- | ------------------- | -------------------------------------------- |
+| Protocol decoding/encoding | `crates/protocol`   | Golden frames, fuzzing, compatibility corpus |
+| Broker state machine       | `crates/domain`     | Unit/property tests                          |
+| Log storage                | `crates/storage`    | Crash/recovery tests, benchmarks             |
+| Network server             | `crates/server`     | Integration tests, backpressure tests        |
+| Consumer groups            | `crates/groups`     | Rebalance scenario tests                     |
+| Admin API                  | `crates/admin`      | Contract tests                               |
+| Observability              | `ops/observability` | Trace/log schema tests                       |
+| Security                   | `ops/security`      | Authn/authz negative tests                   |
+| Release                    | `ops/release`       | SBOM, checksums, rollback, canary            |
+
+### Teach the key lesson
+
+The magic is not that agents can suddenly “build Kafka.”
+The magic is that **humans and agents can jointly build a system of decomposition, evidence, and safe parallel execution**.
+
+---
+
+## Impossible project sprint deliverables
+
+Each team leaves with:
+
+```text
+impossible-project/
+  charter.md
+  architecture-map.md
+  risk-register.md
+  owner-map.json
+  test-map.json
+  proof-matrix.md
+  synthetic-eval-plan.json
+  security-threat-model.md
+  agent-execution-plan.md
+  30-60-90-roadmap.md
+  first-sprint-backlog.md
+```
+
+---
+
+# Certification rubric: “Top-5% AI engineering readiness”
+
+Frame this as an internal readiness bar, not a universal industry percentile claim.
+
+A team is “top-5% ready” when it can demonstrate:
+
+| Capability         | Minimum bar                                                                          |
+| ------------------ | ------------------------------------------------------------------------------------ |
+| Agent instructions | Short, versioned, repo-root routing docs exist                                       |
+| Context control    | Context packs, token policy, no giant prompt dumps                                   |
+| Ownership          | Owner map and dependency direction are explicit                                      |
+| File structure     | Files/functions stay within agent-editable limits                                    |
+| Proof lanes        | Every changed path maps to a validation lane                                         |
+| CI                 | Audit/security/proof lanes run on PRs                                                |
+| Security           | Secrets, MCP/tool permissions, prompt injection, generated-code risks are controlled |
+| Generated code     | Generated zones are declared and never hand-edited                                   |
+| Contracts          | API/schema changes regenerate clients and run contract proof                         |
+| Release            | Version, changelog, integrity, rollback, provenance, and release gate exist          |
+| Review             | Agent output is reviewed with evidence, not vibes                                    |
+| Evals              | Synthetic data and regression/eval loops exist for important behavior                |
+| Massive projects   | Work can be map-reduced into cells with owners, proof, and merge strategy            |
+
+---
+
+# Executive Sprint — 2.5 hour version
+
+## Title
+
+# Executive Sprint: Scaling AI Coding Without Scaling Chaos
+
+## Audience
+
+CTO, CIO, CDAO/CDO, CISO, VP Engineering, VP Product, Head of Platform, Head of DevEx, Head of Security, Head of Data/AI.
+
+## Executive outcomes
+
+Executives leave with:
+
+* A clear AI engineering operating model.
+* A governance model for agentic coding.
+* A risk register.
+* A tool/platform decision framework.
+* A pilot portfolio.
+* 30/60/90-day rollout plan.
+* Metrics for productivity, risk, quality, and adoption.
+
+---
+
+## Executive sprint agenda
+
+|      Time | Module                                 | Purpose                                                                               | Output                      |
+| --------: | -------------------------------------- | ------------------------------------------------------------------------------------- | --------------------------- |
+| 0:00–0:15 | The urgency                            | Show why agentic coding changes SDLC, risk, hiring, velocity, and quality.            | Shared executive framing.   |
+| 0:15–0:40 | The failure mode: vibe coding at scale | Explain how speed without proof creates security, quality, and maintenance debt.      | Risk vocabulary.            |
+| 0:40–1:05 | The new operating model                | Introduce agent-first repo standards, proof lanes, receipts, scoped authority, evals. | Target operating model.     |
+| 1:05–1:35 | Live demo                              | Bad repo → agent-ready repo → audit → proof lane → merge evidence.                    | Concrete mental model.      |
+| 1:35–2:00 | Governance and controls                | Policies for tools, data, secrets, MCP, CI, release, reviews, human approval.         | Draft governance checklist. |
+| 2:00–2:25 | Portfolio and impossible projects      | Identify pilots and moonshots suitable for agentic execution.                         | Pilot shortlist.            |
+| 2:25–2:30 | Commitment                             | Decide next actions, owners, and first training cohort.                               | 30-day action plan.         |
+
+---
+
+## Executive sprint expanded content
+
+### 1. The urgency
+
+Key message:
+
+AI coding is not “developer productivity tooling.” It is a change to the SDLC. The winning organizations will not merely buy Cursor, Claude, or Codex. They will redesign engineering around agent-readable context, deterministic proof, security boundaries, and faster learning loops.
+
+### 2. The failure mode: vibe coding at scale
+
+Executives should understand the risks in business language:
+
+| Engineering failure   | Business consequence                   |
+| --------------------- | -------------------------------------- |
+| False-green tests     | Bad releases with high confidence      |
+| Secret sprawl         | Breach/regulatory exposure             |
+| Prompt injection      | Agent manipulated by untrusted content |
+| Generated drift       | Client/server incompatibility          |
+| No ownership map      | Maintenance paralysis                  |
+| Giant files           | Agent mistakes, human review fatigue   |
+| CI gaps               | Speed without quality                  |
+| Release gaps          | No rollback, no provenance             |
+| Unbounded agent tools | Dangerous automated actions            |
+| No evals              | No way to know if AI systems improve   |
+
+### 3. The new operating model
+
+Use this executive framing:
+
+```text
+Old SDLC:
+  humans write code -> CI runs -> humans review -> release
+
+Naive AI SDLC:
+  agents write more code faster -> CI maybe runs -> humans skim diffs -> release risk increases
+
+Agent-first SDLC:
+  repo declares ownership and proof
+  agents work inside scoped lanes
+  tools produce evidence
+  CI verifies claims
+  humans review receipts
+  release requires integrity
+```
+
+### 4. Governance model
+
+Executives should adopt these policies:
+
+1. **Approved AI coding surfaces**
+
+   * Which tools are approved: Cursor, Claude Code, Codex, internal agents.
+   * Which repos/data each may access.
+   * Which models can touch proprietary code.
+
+2. **Agent authority tiers**
+
+   * Read-only.
+   * Local edit only.
+   * Test execution.
+   * PR creation.
+   * CI/release interaction.
+   * Production-affecting actions.
+
+3. **MCP/tool policy**
+
+   * Approved MCP servers.
+   * OAuth/scopes.
+   * No untrusted tools without security review.
+   * No tools that expose secrets or customer data without controls.
+
+4. **Proof policy**
+
+   * No high-risk change without lane evidence.
+   * Security lane required for auth, input, crypto, filesystem, dependency, CI, Docker, release, and MCP changes.
+   * Release lane required for shipped artifacts.
+
+5. **Review policy**
+
+   * AI-generated code is reviewed by humans.
+   * Review focuses on behavior, security, tests, and architecture.
+   * Receipts are attached to PRs.
+
+6. **Metrics**
+
+   * Cycle time.
+   * PR throughput.
+   * Defect escape rate.
+   * Rework rate.
+   * Agent-authored PR pass rate.
+   * Proof-lane coverage.
+   * Security finding trend.
+   * Token/tool cost per accepted change.
+   * Developer satisfaction.
+   * Time-to-onboard.
+
+---
+
+# 3-hour executive version
+
+Add a 30-minute working session:
+
+|      Time | Added module           | Output                                                                                       |
+| --------: | ---------------------- | -------------------------------------------------------------------------------------------- |
+| 2:30–3:00 | Executive pilot design | Select 2–3 pilot teams, choose repos, define success metrics, assign owner, set review date. |
+
+---
+
+# Recommended artifacts to provide with the training
+
+Package the training with templates:
+
+```text
+templates/
+  AGENTS.md
+  CLAUDE.md
+  cursor-rules/
+  proof-lanes.toml
+  owner-map.example.json
+  test-map.example.json
+  generated-zones.example.toml
+  token-budget-policy.md
+  agent-security-policy.md
+  mcp-tool-review.md
+  synthetic-eval-plan.json
+  impossible-project-charter.md
+  map-reduce-research-template.md
+  proof-matrix-template.md
+  executive-governance-checklist.md
+  30-60-90-rollout-plan.md
+```
+
+---
+
+# The strongest positioning
+
+I would sell this as:
+
+> This is not a “learn to prompt” workshop.
+> This is a new engineering discipline for teams that want AI coding speed **without losing control of architecture, security, CI, release quality, or institutional knowledge**.
+
+The tagline:
+
+# Move fast with agents. Merge only with proof.
+
+[1]: https://github.com/jeppsontaylor/Jankurai "GitHub - jeppsontaylor/Jankurai: Slay repo jank with proof lanes, audit receipts, bounded agents, and no-proof-no-merge governance. · GitHub"
+[2]: https://github.com/jeppsontaylor/JeRyu "GitHub - jeppsontaylor/JeRyu: Git sucks, and will never keep up with the future (fixing...) · GitHub"
+[3]: https://github.com/IMJONEZZ/AIMakerspace9 "GitHub - IMJONEZZ/AIMakerspace9 · GitHub"
+[4]: https://developers.openai.com/codex/cli?utm_source=chatgpt.com "Codex CLI"
+[5]: https://docs.anthropic.com/en/docs/claude-code/overview?utm_source=chatgpt.com "Claude Code overview - Claude Code Docs"
+[6]: https://cursor.com/blog/agent-best-practices "Best practices for coding with agents · Cursor"
+[7]: https://raw.githubusercontent.com/jeppsontaylor/Jankurai/main/docs/agent-native-standard.md "raw.githubusercontent.com"
+[8]: https://github.com/IMJONEZZ/AIMakerspace9/tree/main/04_Agentic_RAG_From_Scratch "AIMakerspace9/04_Agentic_RAG_From_Scratch at main · IMJONEZZ/AIMakerspace9 · GitHub"
+[9]: https://docs.anthropic.com/en/docs/claude-code/sub-agents?utm_source=chatgpt.com "Create custom subagents - Claude Code Docs"
+[10]: https://docs.anthropic.com/en/docs/claude-code/costs?utm_source=chatgpt.com "Manage costs effectively - Claude Code Docs"
+[11]: https://docs.anthropic.com/en/docs/claude-code/mcp?utm_source=chatgpt.com "Connect Claude Code to tools via MCP"
+[12]: https://openai.github.io/openai-agents-python/guardrails/?utm_source=chatgpt.com "Guardrails - OpenAI Agents SDK"
+[13]: https://github.com/IMJONEZZ/AIMakerspace9/tree/main/03_The_Agent_Loop "AIMakerspace9/03_The_Agent_Loop at main · IMJONEZZ/AIMakerspace9 · GitHub"
+[14]: https://github.com/IMJONEZZ/AIMakerspace9/tree/main/05_Multi_Agent_with_LangGraph "AIMakerspace9/05_Multi_Agent_with_LangGraph at main · IMJONEZZ/AIMakerspace9 · GitHub"
+[15]: https://github.com/IMJONEZZ/AIMakerspace9/tree/main/07_Deep_Agents "AIMakerspace9/07_Deep_Agents at main · IMJONEZZ/AIMakerspace9 · GitHub"
+[16]: https://github.com/IMJONEZZ/AIMakerspace9/tree/main/08_Open_DeepResearch "AIMakerspace9/08_Open_DeepResearch at main · IMJONEZZ/AIMakerspace9 · GitHub"
+[17]: https://github.com/IMJONEZZ/AIMakerspace9/tree/main/09_Synthetic_Data_Generation_and_LangSmith "AIMakerspace9/09_Synthetic_Data_Generation_and_LangSmith at main · IMJONEZZ/AIMakerspace9 · GitHub"
+[18]: https://github.com/IMJONEZZ/AIMakerspace9/tree/main/10_Evaluating_RAG_With_Ragas "AIMakerspace9/10_Evaluating_RAG_With_Ragas at main · IMJONEZZ/AIMakerspace9 · GitHub"
+[19]: https://github.com/IMJONEZZ/AIMakerspace9/tree/main/17_MCP_A2A "AIMakerspace9/17_MCP_A2A at main · IMJONEZZ/AIMakerspace9 · GitHub"
+[20]: https://github.com/IMJONEZZ/AIMakerspace9/tree/main/15_LangGraph_Deployments "AIMakerspace9/15_LangGraph_Deployments at main · IMJONEZZ/AIMakerspace9 · GitHub"
+[21]: https://github.com/IMJONEZZ/AIMakerspace9/tree/main/18_Production_RAG_and_Guardrails "AIMakerspace9/18_Production_RAG_and_Guardrails at main · IMJONEZZ/AIMakerspace9 · GitHub"
+

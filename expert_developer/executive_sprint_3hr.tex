@@ -1,0 +1,275 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.85in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{hyperref}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{graphicx}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue,
+  urlcolor=blue,
+  pdftitle={What Executives Need To Know About Agent-First Software Speed},
+  pdfauthor={CodeLikeMe}
+}
+
+\setlist[itemize]{leftmargin=*, itemsep=2pt, topsep=4pt}
+\setlist[enumerate]{leftmargin=*, itemsep=2pt, topsep=4pt}
+\renewcommand{\arraystretch}{1.25}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+
+\title{\Huge What Executives Need To Know\\[4pt]\Large About Agent-First Software Speed}
+\author{Three-Hour Executive Sprint}
+\date{Curriculum Package}
+
+\begin{document}
+\begin{center}
+\includegraphics[width=2.2in]{assets/brand/veox_logo_full.png}\\[18pt]
+{\Huge \textbf{What Executives Need To Know}}\\[4pt]
+{\Large About Agent-First Software Speed}\\[12pt]
+{\large Three-Hour Executive Sprint}\\[4pt]
+{\small VEOX Training Package}
+\end{center}
+\thispagestyle{empty}
+
+\vfill
+\noindent\textbf{Executive thesis.} AI agents make code generation cheap. They do not make software automatically safe, correct, reviewable, or releasable. The executive bottleneck moves from ``can the team write code?'' to ``can the team prove agent work safely?''
+\vfill
+\newpage
+
+\tableofcontents
+\newpage
+
+\section{Objective}
+
+Give CTOs, CIOs, CDAOs, VPs of Engineering, product leaders, security leaders, and founders a practical operating model for funding, governing, and measuring agent-first software delivery.
+
+\section{Schedule}
+
+\begin{longtable}{L{0.16\linewidth} L{0.50\linewidth} L{0.24\linewidth}}
+\textbf{Time} & \textbf{Module} & \textbf{Output} \\
+\hline
+0:00-0:20 & The speed shift & Executive risk frame \\
+0:20-0:50 & Agent-first company OS & Operating model \\
+0:50-1:20 & Tool landscape: Codex, OpenCode, Hermes, OCAL, Jankurai, JeRyu & Tool strategy \\
+1:20-1:50 & Governance, security, CI, release & Control checklist \\
+1:50-2:20 & Portfolio of impossible projects & Prioritized bets \\
+2:20-2:50 & Metrics, budget, staffing, review debt & KPI dashboard \\
+2:50-3:00 & 30/60/90 plan & Executive action plan \\
+\end{longtable}
+
+\section{Module 1: The Speed Shift}
+
+\textbf{Key message.}
+
+\begin{itemize}
+  \item The cost of generating code is falling.
+  \item The cost of reviewing, proving, securing, and releasing code becomes the limiting factor.
+  \item Agent-first strategy is not ``buy licenses.'' It is a delivery-system upgrade.
+\end{itemize}
+
+\textbf{Discussion.}
+
+\begin{itemize}
+  \item Where is the company already seeing AI acceleration?
+  \item Where is review debt, CI fragility, or release risk increasing?
+  \item Which teams can currently prove an agent-authored change?
+\end{itemize}
+
+\textbf{Output.} Executive risk frame.
+
+\section{Module 2: Agent-First Company OS}
+
+An agent-first company OS includes:
+
+\begin{itemize}
+  \item Repo standards
+  \item Agent instructions and skills
+  \item Owner maps and test maps
+  \item CI proof lanes
+  \item Security and data policy
+  \item Memory and context discipline
+  \item Review and merge witnesses
+  \item Release and rollback gates
+  \item Metrics and governance cadence
+\end{itemize}
+
+\textbf{Executive decision.} Fund repo retrofits and proof infrastructure before expecting autonomous delivery at scale.
+
+\section{Module 3: Tool Landscape}
+
+\begin{longtable}{L{0.20\linewidth} L{0.70\linewidth}}
+\textbf{Tool/System} & \textbf{Executive Role} \\
+\hline
+Codex & Coding work, multi-agent workflows, worktrees, skills, and background engineering tasks. \\
+OpenCode & Open terminal agent workflows, Plan/Build modes, subagents, permissions, MCP, and skills. \\
+Hermes & Memory, skills, messaging, MCP, and persistent agent operations with security boundaries. \\
+OCAL & Host-owned long-running daemon control with preview, budgets, circuit breakers, and observable lifecycle. \\
+Jankurai & Agent-first repo proof standard: no proof, no merge; owner maps, proof lanes, generated zones, audit, witness. \\
+JeRyu & Agent-native Git/test/release control plane: smart test selection, proof receipts, risk gates, release evidence. \\
+\end{longtable}
+
+\textbf{Output.} Tool strategy by team maturity and risk level.
+
+\section{Module 4: Governance, Security, CI, Release}
+
+Executive control checklist:
+
+\begin{itemize}
+  \item Least-privilege tool permissions
+  \item No production secrets in prompts, transcripts, or training labs
+  \item Prompt-injection defense for context files, issues, docs, and MCP outputs
+  \item Security proof lane for risky changes
+  \item CI proof routing by changed path
+  \item Merge witness for agent-authored changes
+  \item Release gates with rollback and evidence
+  \item Budget caps for paid model/tool usage
+  \item Audit receipts retained for review
+\end{itemize}
+
+\section{Module 5: Portfolio of Impossible Projects}
+
+Examples:
+
+\begin{itemize}
+  \item Migrate a legacy service to typed architecture
+  \item Eliminate flaky CI across the top repositories
+  \item Add end-to-end observability to critical flows
+  \item Retrofit security proof lanes and secret scanning
+  \item Replace hand-authored API clients with generated contracts
+  \item Build an internal agent platform with governed MCP and skills
+\end{itemize}
+
+Prioritization criteria:
+
+\begin{itemize}
+  \item Business value
+  \item Proofability
+  \item Data sensitivity
+  \item Integration risk
+  \item Review capacity
+  \item Rollback readiness
+  \item Learning value for future projects
+\end{itemize}
+
+\textbf{Output.} Three prioritized bets.
+
+\section{Module 6: Metrics, Budget, Staffing, Review Debt}
+
+\begin{longtable}{L{0.28\linewidth} L{0.62\linewidth}}
+\textbf{Metric} & \textbf{Why It Matters} \\
+\hline
+Lead time & Measures whether agent speed reaches delivery. \\
+Proof coverage & Measures whether changes have routed evidence. \\
+Review load & Shows whether code volume is outpacing human review. \\
+False-green incidents & Finds CI that passed without proving the change. \\
+Rollback readiness & Measures release safety. \\
+Security findings & Tracks prompt injection, secret sprawl, supply-chain, and permission risk. \\
+Token/model spend & Prevents unbounded automation cost. \\
+Eval pass rate & Measures model/tool/prompt changes against expected behavior. \\
+Merge witness completeness & Measures whether reviews have durable receipts. \\
+\end{longtable}
+
+Staffing implications:
+
+\begin{itemize}
+  \item Fund platform/proof infrastructure.
+  \item Assign repo standard owners.
+  \item Add security review capacity for agent tools.
+  \item Create reducer/integration roles for multi-agent work.
+  \item Measure review debt before expanding autonomous throughput.
+\end{itemize}
+
+\section{Module 7: 30/60/90 Plan}
+
+\subsection{30 Days}
+
+\begin{itemize}
+  \item Pick three pilot repos.
+  \item Add agent instructions, owner maps, test maps, generated-zone policy, and proof lane inventory.
+  \item Define tool permissions and data policy.
+  \item Require merge witnesses on agent-heavy PRs.
+\end{itemize}
+
+\subsection{60 Days}
+
+\begin{itemize}
+  \item Add CI-backed proof lanes for pilot repos.
+  \item Add security, release, and rollback evidence.
+  \item Launch first impossible-project packet with bounded agents.
+  \item Review metrics weekly.
+\end{itemize}
+
+\subsection{90 Days}
+
+\begin{itemize}
+  \item Ratchet proof requirements.
+  \item Expand to more repos.
+  \item Standardize skills and memory policies.
+  \item Fund automation for recurring proof, review, and release evidence.
+  \item Present board-level progress and risk posture.
+\end{itemize}
+
+\section{Executive Briefing}
+
+\subsection{AI Speed Reality}
+
+Code generation is becoming cheap. Verification is the bottleneck. The teams that win will turn agent work into reviewable, secure, tested, observable, and releasable software with durable evidence.
+
+\subsection{New Executive Question}
+
+Can this team prove agent work safely?
+
+Useful follow-ups:
+
+\begin{itemize}
+  \item Which changed paths require which proof lanes?
+  \item Who owns the generated code, contracts, data model, and release path?
+  \item What evidence would convince us this change is safe?
+  \item What can the agent do without approval?
+  \item What is the rollback plan?
+  \item What review debt is accumulating as code volume increases?
+\end{itemize}
+
+\subsection{Risk Register}
+
+\begin{longtable}{L{0.25\linewidth} L{0.65\linewidth}}
+\textbf{Risk} & \textbf{Executive Control} \\
+\hline
+Prompt injection & Source hierarchy, context scanning, trusted/untrusted separation, tool-call validation. \\
+Secret leaks & No production secrets in prompts or labs, secret scanning, MCP credential filtering, artifact review. \\
+Broad permissions & Least privilege by lane, explicit approvals, denied destructive commands, scoped write paths. \\
+False-green CI & Changed-path proof routing, required proof receipts, merge witness review. \\
+Release chaos & Canary evidence, preflight, handoff artifacts, rollback, version and changelog discipline. \\
+Review debt & Review capacity metrics, reducer roles, proof-first PRs, smaller packets. \\
+Generated drift & Generated-zone manifests, source-first edits, regeneration commands, contract proof. \\
+Cost runaway & Token budgets, model routing, spend alerts, tool-call caps, stop conditions. \\
+\end{longtable}
+
+\subsection{Governance}
+
+Minimum governance model:
+
+\begin{itemize}
+  \item Approval gates for write, shell, network, git, MCP, secrets, and release actions.
+  \item Least-privilege agent permission profiles.
+  \item Audit receipts for material work.
+  \item Data policy for prompts, logs, screenshots, evals, and memory.
+  \item Release gates that require evidence before promotion.
+  \item Incident path for prompt injection, secret exposure, and false-green CI.
+\end{itemize}
+
+\subsection{Investment Thesis}
+
+Fund repo retrofits and proof infrastructure before expecting autonomous speed. High-leverage investments include agent-first repo standards, one-command validation, test maps, proof lanes, security scanning, generated contract pipelines, merge witness automation, release evidence, and skills/memory governance.
+
+\subsection{Board-Level Ask}
+
+Select three impossible projects and require evidence-carrying execution plans. Each plan should include business outcome, repo and system scope, data sensitivity, disjoint work packets, proof lanes, security controls, review capacity, release/rollback path, budget caps, and 30/60/90 milestones.
+
+\end{document}

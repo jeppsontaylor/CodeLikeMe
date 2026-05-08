@@ -1,0 +1,199 @@
+{
+  "brand": "veox",
+  "version": "2026-05-08",
+  "profiles": {
+    "flagship_handout": "Cover-page VEOX handout for core curriculum documents.",
+    "operator_workbook": "Compact VEOX reference style for labs, templates, and fillable materials.",
+    "executive_brief": "Executive memo style with VEOX cover and restrained board-level hierarchy.",
+    "legal_sow": "Compact two-page legal style for the statement of work.",
+    "internal_receipt": "Simple branded style for internal READMEs, source notes, receipts, and tools."
+  },
+  "documents": {
+    "README.md": {
+      "title": "Agent-First Engineering Sprint Curriculum Package",
+      "subtitle": "VEOX-branded package guide, deliverable map, and future-agent operating notes",
+      "audience": "Future agents, instructors, and package maintainers",
+      "profile": "flagship_handout"
+    },
+    "source_notes.md": {
+      "title": "Source Notes",
+      "subtitle": "Local and external source grounding for the Agent-First Engineering curriculum",
+      "audience": "Instructors and future maintainers",
+      "profile": "internal_receipt"
+    },
+    "syllabus_2_day.md": {
+      "title": "Agent-First Engineering",
+      "subtitle": "From Vibe Coding to Evidence-Carrying Velocity",
+      "audience": "Senior engineering teams and technical leaders",
+      "profile": "flagship_handout"
+    },
+    "executive_sprint_3hr.md": {
+      "title": "What Executives Need To Know",
+      "subtitle": "Three-hour sprint on agent-first software speed, governance, and investment",
+      "audience": "Executives, founders, CTOs, VPs, and board-facing technology leaders",
+      "profile": "executive_brief"
+    },
+    "what_executives_need_to_know.md": {
+      "title": "What Executives Need To Know About Agent-First Software Speed",
+      "subtitle": "Board-level briefing on verification, governance, metrics, and impossible projects",
+      "audience": "Executives and board-facing technology leaders",
+      "profile": "executive_brief"
+    },
+    "optional_day_3_impossible_project_lab.md": {
+      "title": "Impossible Project Execution Dojo",
+      "subtitle": "Optional Day 3 implementation lab for map-reduced agent-first execution",
+      "audience": "Engineering teams ready to execute on a sandboxed hard project",
+      "profile": "flagship_handout"
+    },
+    "instructor_runbook.md": {
+      "title": "Instructor Runbook",
+      "subtitle": "Delivery control surface, safety gates, timing, and handoff checklist",
+      "audience": "Instructors and facilitators",
+      "profile": "operator_workbook"
+    },
+    "participant_workbook.md": {
+      "title": "Participant Workbook",
+      "subtitle": "Field notebook for repo readiness, proof lanes, permissions, and rollout planning",
+      "audience": "Workshop participants",
+      "profile": "operator_workbook"
+    },
+    "statement_of_work_agent_first_training.md": {
+      "title": "Statement of Work",
+      "subtitle": "Agent-First Engineering training engagement",
+      "audience": "Client sponsor, Provider, and counsel",
+      "profile": "legal_sow"
+    },
+    "assets/brand/README.md": {
+      "title": "VEOX Brand Assets README",
+      "subtitle": "Package-local logo source, use rules, and replacement guidance",
+      "audience": "Future agents and package maintainers",
+      "profile": "internal_receipt"
+    },
+    "labs/README.md": {
+      "title": "Labs README",
+      "subtitle": "Vision, use boundaries, and improvement guidance for participant labs",
+      "audience": "Instructors and future agents",
+      "profile": "operator_workbook"
+    },
+    "labs/lab_01_repo_audit.md": {
+      "title": "Lab 01: Repo Audit",
+      "subtitle": "Find ownership, proof, generated-zone, and release-control gaps",
+      "audience": "Workshop participants",
+      "profile": "operator_workbook"
+    },
+    "labs/lab_02_context_token_budget.md": {
+      "title": "Lab 02: Context and Token Budget",
+      "subtitle": "Design bounded context packs and memory rules for agent work",
+      "audience": "Workshop participants",
+      "profile": "operator_workbook"
+    },
+    "labs/lab_03_tool_permissions.md": {
+      "title": "Lab 03: Tool Permissions",
+      "subtitle": "Design least-privilege agent permissions for read, edit, shell, MCP, and worker use",
+      "audience": "Workshop participants",
+      "profile": "operator_workbook"
+    },
+    "labs/lab_04_ocal_daemon_design.md": {
+      "title": "Lab 04: OCAL Daemon Design",
+      "subtitle": "Preview-only governance for long-running agent loops",
+      "audience": "Workshop participants",
+      "profile": "operator_workbook"
+    },
+    "labs/lab_05_impossible_project_map_reduce.md": {
+      "title": "Lab 05: Impossible Project Map-Reduce",
+      "subtitle": "Split a hard project into isolated work packets and reducer checks",
+      "audience": "Workshop participants",
+      "profile": "operator_workbook"
+    },
+    "templates/README.md": {
+      "title": "Templates README",
+      "subtitle": "Template vision, use boundaries, and future-agent improvement guide",
+      "audience": "Instructors and future agents",
+      "profile": "operator_workbook"
+    },
+    "templates/agent_first_repo_baseline.md": {
+      "title": "Agent-First Repo Baseline",
+      "subtitle": "Minimum standard for agent-readable ownership, proof, and generated zones",
+      "audience": "Engineering teams",
+      "profile": "operator_workbook"
+    },
+    "templates/agent_risk_register.md": {
+      "title": "Agent Risk Register",
+      "subtitle": "Risk inventory for prompt injection, secret leaks, false proof, review debt, and release chaos",
+      "audience": "Engineering teams and reviewers",
+      "profile": "operator_workbook"
+    },
+    "templates/executive_30_60_90.md": {
+      "title": "Executive 30/60/90 Plan",
+      "subtitle": "Leadership rollout plan for agent-first software delivery",
+      "audience": "Executives and engineering leaders",
+      "profile": "executive_brief"
+    },
+    "templates/impossible_project_dossier.md": {
+      "title": "Impossible Project Dossier",
+      "subtitle": "Intake and decomposition template for high-leverage agent-first projects",
+      "audience": "Engineering teams and sponsors",
+      "profile": "operator_workbook"
+    },
+    "templates/merge_witness.md": {
+      "title": "Merge Witness",
+      "subtitle": "Evidence capsule for changed paths, proof lanes, generated zones, and release readiness",
+      "audience": "Reviewers and merge owners",
+      "profile": "operator_workbook"
+    },
+    "templates/ocal_preview_runbook.md": {
+      "title": "OCAL Preview Runbook",
+      "subtitle": "Preview-only long-running agent governance template",
+      "audience": "Engineering teams and instructors",
+      "profile": "operator_workbook"
+    },
+    "templates/proof_lane_map.md": {
+      "title": "Proof Lane Map",
+      "subtitle": "Path-to-proof routing for agent-authored changes",
+      "audience": "Engineering teams and platform leads",
+      "profile": "operator_workbook"
+    },
+    "survey/README.md": {
+      "title": "Survey README",
+      "subtitle": "Privacy rules and aggregate-analysis guidance for the source survey",
+      "audience": "Future agents and analysts",
+      "profile": "internal_receipt"
+    },
+    "survey/survey_analysis.md": {
+      "title": "Survey Analysis",
+      "subtitle": "Aggregate market signal from 257 responses with no public PII",
+      "audience": "Instructors and curriculum maintainers",
+      "profile": "internal_receipt"
+    },
+    "receipts/README.md": {
+      "title": "Receipts README",
+      "subtitle": "Build, validation, and handoff evidence guidance",
+      "audience": "Future agents and maintainers",
+      "profile": "internal_receipt"
+    },
+    "receipts/build_receipt.md": {
+      "title": "Build Receipt",
+      "subtitle": "Commands, artifacts, and validation evidence for the package",
+      "audience": "Future agents and maintainers",
+      "profile": "internal_receipt"
+    },
+    "receipts/status_log.md": {
+      "title": "Status Log",
+      "subtitle": "Chronological package work log and remaining risks",
+      "audience": "Future agents and maintainers",
+      "profile": "internal_receipt"
+    },
+    "tools/README.md": {
+      "title": "Tools README",
+      "subtitle": "Automation boundaries and future-agent guidance for package tooling",
+      "audience": "Future agents and maintainers",
+      "profile": "internal_receipt"
+    },
+    "tools/docx/README.md": {
+      "title": "DOCX Tools README",
+      "subtitle": "VEOX-branded document generation, render QA, and audit workflow",
+      "audience": "Future agents and maintainers",
+      "profile": "internal_receipt"
+    }
+  }
+}

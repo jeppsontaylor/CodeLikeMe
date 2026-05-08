@@ -1,0 +1,9 @@
+[submodule "AIMakerspace9"]
+	path = AIMakerspace9
+	url = https://github.com/IMJONEZZ/AIMakerspace9
+[submodule "Jankurai"]
+	path = Jankurai
+	url = https://github.com/jeppsontaylor/Jankurai
+[submodule "JeRyu"]
+	path = JeRyu
+	url = https://github.com/jeppsontaylor/JeRyu
