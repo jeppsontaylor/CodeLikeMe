@@ -1,5 +1,5 @@
-\documentclass[11pt]{article}
-\usepackage[margin=0.8in]{geometry}
+\documentclass[10pt]{article}
+\usepackage[margin=0.68in]{geometry}
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
 \usepackage{lmodern}
@@ -8,443 +8,249 @@
 \usepackage{longtable}
 \usepackage{array}
 \usepackage{enumitem}
-\usepackage{xcolor}
+\usepackage[table]{xcolor}
 \usepackage{graphicx}
+\usepackage{needspace}
 
 \hypersetup{
   colorlinks=true,
-  linkcolor=blue,
-  urlcolor=blue,
-  pdftitle={Agent-First Engineering: From Vibe Coding to Evidence-Carrying Velocity},
+  linkcolor=black,
+  urlcolor=black,
+  pdftitle={Agent-First Engineering: The Billion-Token Workhorse Operating System},
   pdfauthor={CodeLikeMe}
 }
 
-\setlist[itemize]{leftmargin=*, itemsep=2pt, topsep=4pt}
-\setlist[enumerate]{leftmargin=*, itemsep=2pt, topsep=4pt}
-\renewcommand{\arraystretch}{1.25}
-\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\definecolor{veoxblack}{HTML}{111111}
+\definecolor{veoxgray}{HTML}{F3F4F6}
+\definecolor{veoxline}{HTML}{D6DAE0}
+\definecolor{veoxblue}{HTML}{2457A6}
 
-\title{\Huge Agent-First Engineering\\[4pt]\Large From Vibe Coding to Evidence-Carrying Velocity}
-\author{Two-Day Elite Engineering Sprint}
-\date{Curriculum Package}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlist[itemize]{leftmargin=1.1em, itemsep=1pt, topsep=2pt}
+\setlist[enumerate]{leftmargin=1.2em, itemsep=1pt, topsep=2pt}
+\renewcommand{\arraystretch}{1.16}
+\arrayrulecolor{veoxline}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcommand{\BreakSection}[1]{\Needspace{7\baselineskip}\section{#1}}
+\newcommand{\MiniHead}[1]{\vspace{2pt}\textcolor{veoxblue}{\textbf{#1}}\quad}
+\newcommand{\HeaderRow}[3]{\rowcolor{veoxblack}\textcolor{white}{\textbf{#1}} & \textcolor{white}{\textbf{#2}} & \textcolor{white}{\textbf{#3}}\\}
 
 \begin{document}
+
 \begin{center}
-\includegraphics[width=2.2in]{assets/brand/veox_logo_full.png}\\[18pt]
-{\Huge \textbf{Agent-First Engineering}}\\[4pt]
-{\Large From Vibe Coding to Evidence-Carrying Velocity}\\[12pt]
+\includegraphics[width=2.1in]{assets/brand/veox_logo_full.png}\\[14pt]
+{\Huge \textbf{Agent-First Engineering}}\\[5pt]
+{\LARGE The Billion-Token Workhorse Operating System}\\[12pt]
 {\large Two-Day Elite Engineering Sprint}\\[4pt]
 {\small VEOX Training Package}
 \end{center}
 \thispagestyle{empty}
 
 \vfill
-\noindent\textbf{Objective.} Train senior engineering teams to use coding agents at extreme speed while preserving proof, security, reviewability, CI discipline, context control, memory, release safety, and executive accountability.
+\noindent
+\colorbox{veoxblack}{%
+  \parbox{\dimexpr\linewidth-2\fboxsep\relax}{%
+    \vspace{8pt}
+    \textcolor{white}{\textbf{Promise.} Participants leave with an operating system for AI development: repo architecture, agent instructions, tool permissions, ZYAL control contracts, MCP security, skills and memory governance, proof lanes, evals, review systems, release gates, and impossible-project decomposition.}
+    \vspace{8pt}
+  }%
+}
 
 \vspace{10pt}
-\noindent\textbf{Core thesis.} Code generation is cheap. Trusted change is still earned through ownership, proof, security, review, and release evidence.
+\textbf{Core thesis.} Code generation is cheap. Trusted change is still earned through ownership, evidence, security, review capacity, release discipline, and a host-enforced ZYAL contract.
 
 \vfill
-\newpage
+\textbf{Safety baseline.} No production secrets. No customer data. No live arming line in participant docs. No broad unbounded shell or network authority. No generated-zone hand edits. No merge without evidence.
 
+\newpage
 \tableofcontents
 \newpage
 
 \section{Program Frame}
 
-\subsection{Audience}
+\begin{longtable}{L{0.23\linewidth} L{0.69\linewidth}}
+\rowcolor{veoxblack}\textcolor{white}{\textbf{Frame}} & \textcolor{white}{\textbf{Working Detail}}\\
+Audience & Staff, principal, and senior engineers; engineering managers and platform leads; security and infrastructure engineers; AI engineering leads; CTOs, VPs of Engineering, and technical founders joining the engineering sessions.\\
+Timebox & Day 0 prework and repo intake; Day 1 firehose operating-system build; Day 2 impossible-project execution and leadership review; optional Day 3 sandboxed dojo for a hard project.\\
+Inputs & One real repo or representative internal repo; one impossible project candidate; local agent-tool access; local CI, test, and release commands; known sensitive-data boundaries; a training branch or disposable sandbox.\\
+Non-goals & Not a prompting workshop, vendor-only tool demo, production implementation, security audit, legal review, or permission slip for unbounded autonomy.\\
+\end{longtable}
 
-\begin{itemize}
-  \item Staff, principal, and senior engineers
-  \item Engineering managers and platform leads
-  \item Security and infrastructure engineers
-  \item AI engineering leads
-  \item CTOs, VPs of Engineering, and technical founders joining the engineering sessions
-\end{itemize}
-
-\subsection{Non-Goals}
-
-\begin{itemize}
-  \item This is not a prompting workshop.
-  \item This is not a vendor-only tool demo.
-  \item This does not require production adoption of Jankurai, JeRyu, or OCAL.
-  \item This does not arm long-running OCAL daemons in participant repositories.
-  \item This does not use production secrets or live customer data.
-\end{itemize}
-
-\subsection{Completion Criteria}
-
-Each team leaves with:
-
-\begin{itemize}
-  \item An agent-first repo baseline draft
-  \item A risk register for agent work
-  \item A token budget and context plan
-  \item A tool permission matrix
-  \item A proof lane map
-  \item A merge witness template filled for one candidate change
-  \item An OCAL preview runbook
-  \item An impossible-project dossier and first disjoint work packets
-  \item A 30-day execution plan
-\end{itemize}
+\textbf{Completion criteria.} Each team leaves with an agent-first repo baseline draft, agent risk register, token budget, tool permission matrix, proof lane map, merge witness for one candidate change, ZYAL preview runbook, impossible-project dossier, first disjoint work packets, 30-day execution plan, and certification scorecard.
 
 \section{Day 0 Prework}
 
-\begin{longtable}{L{0.42\linewidth} L{0.48\linewidth}}
-\textbf{Item} & \textbf{Output} \\
-\hline
-Bring one real repo or representative internal repo & Repo readiness worksheet \\
-Bring one impossible project candidate & Impossible project intake \\
-Install or identify access to Codex, OpenCode, Hermes, Claude/Cursor if used & Tool access matrix \\
-Identify CI, test, security, and release commands & Proof lane draft \\
-Identify sensitive data, secrets, and regulated surfaces & Data safety checklist \\
-Create a training branch or disposable sandbox & Safe lab target \\
+\begin{longtable}{L{0.44\linewidth} L{0.46\linewidth}}
+\rowcolor{veoxblack}\textcolor{white}{\textbf{Item}} & \textcolor{white}{\textbf{Output}}\\
+Bring one real repo or representative internal repo & Repo readiness worksheet\\
+Bring one impossible project candidate & Impossible project intake\\
+Install or identify access to Codex, OpenCode, Hermes, Claude/Cursor if used & Tool access matrix\\
+Identify CI, test, security, and release commands & Proof lane draft\\
+Identify sensitive data, secrets, and regulated surfaces & Data safety checklist\\
+Create a training branch or disposable sandbox & Safe lab target\\
 \end{longtable}
 
-\section{Day 1: Agent-First Engineering Operating System}
+\BreakSection{Day 1 Firehose}
 
 \textbf{Theme.} Drink from the firehose: the agent-first engineering operating system.
 
-Day 1 converts agent enthusiasm into a disciplined software delivery model. The core message is that code generation is cheap; trusted change is still earned through ownership, context, proof, security, review, and release evidence.
+Day 1 turns agent enthusiasm into a disciplined software delivery model. Every concept produces a repo-shaped artifact. The day moves quickly because the point is not to admire agent speed; the point is to make speed reviewable, bounded, and provable.
 
-\subsection{Day 1 Schedule}
+\subsection{Schedule}
 
-\begin{longtable}{L{0.16\linewidth} L{0.47\linewidth} L{0.27\linewidth}}
-\textbf{Time} & \textbf{Module} & \textbf{Output} \\
-\hline
-8:30-9:00 & AI engineering shift & Maturity scorecard \\
-9:00-10:15 & Anti-vibe-coding taxonomy & Agent risk register \\
-10:30-11:30 & Jankurai agent-first repo standard & Repo baseline draft \\
-11:30-12:15 & Context control, token reduction, memory & Token budget plan \\
-1:00-2:00 & Toolchain: Codex, OpenCode, Hermes, Claude/Cursor & Tool permission matrix \\
-2:00-2:45 & Hosted models, open-weight models, LLM servers & Model routing policy \\
-2:45-3:30 & Security, MCP, synthetic data, guardrails & Agent security policy \\
-3:45-4:30 & JeRyu, VTI, smart testing, Git/CI/release & Proof lane map \\
-4:30-5:15 & OCAL long-running agent governance & OCAL preview runbook \\
-5:15-5:45 & Practicum & Merge witness and Day 1 proof capsule \\
+\begin{longtable}{L{0.14\linewidth} L{0.48\linewidth} L{0.28\linewidth}}
+\HeaderRow{Time}{Module}{Output}
+8:30-9:00 & AI engineering shift & Maturity scorecard\\
+9:00-10:15 & Anti-vibe coding taxonomy & Agent risk register\\
+10:30-11:30 & Agent-first repo standard & Repo baseline draft\\
+11:30-12:15 & Context control, token reduction, memory & Token budget plan\\
+1:00-2:00 & Toolchain and permissions & Tool permission matrix\\
+2:00-2:45 & Hosted and open-weight model routing & Model routing policy\\
+2:45-3:30 & Security, MCP, synthetic data, guardrails & Agent security policy\\
+3:45-4:30 & Smart testing, Git, CI, release & Proof lane map\\
+4:30-5:15 & ZYAL zero-trust agent contracts & ZYAL preview runbook\\
+5:15-5:45 & Practicum & Merge witness and Day 1 proof capsule\\
 \end{longtable}
 
-\subsection{AI Engineering Shift}
+\subsection{Module Blocks}
 
-\textbf{Teaching points.}
-\begin{itemize}
-  \item Agents change the cost curve for writing code, but not the obligation to prove software behavior.
-  \item The new executive question is: can this team prove agent work safely?
-  \item Agent-first companies treat repos, CI, security, release, memory, and learning loops as one operating system.
-\end{itemize}
-
-\textbf{Exercise.} Score the team from 0-5 on repo readiness, proof routing, security, review capacity, release readiness, context discipline, and tool governance.
-
-\subsection{Anti-Vibe-Coding Taxonomy}
-
-\textbf{Teaching points.}
-\begin{itemize}
-  \item Vibe coding is a failure class: ambiguous ownership, broad rewrites, skipped tests, generated drift, prompt injection, secret sprawl, false-green CI, release chaos, review debt, and orphaned behavior.
-  \item Jankurai translates these risks into stable rule IDs, caps, proof lanes, and repair queues.
-  \item The goal is not to slow agents down; the goal is to make wrong work fail early and locally.
-\end{itemize}
-
-\textbf{Output.} Agent risk register with top five risks and controls.
-
-\subsection{Jankurai Agent-First Repo Standard}
-
-\textbf{Teaching points.}
-\begin{itemize}
-  \item Root instructions route the agent; they do not replace machine-readable owner maps and test maps.
-  \item Generated zones are source-controlled promises: do not hand-edit generated outputs.
-  \item Proof lanes should be named and routed: fast, contract, database, web, e2e, security, observability, audit, release.
-  \item Merge witnesses make changed paths, proof receipts, generated-zone touches, security findings, and release readiness reviewable.
-\end{itemize}
-
-\textbf{Output.} Repo baseline draft.
-
-\subsection{Context Control, Token Reduction, Memory}
-
-\textbf{Teaching points.}
-\begin{itemize}
-  \item Context is an engineering surface. Short root instructions, targeted file reads, context packs, local receipts, and small files beat large pasted logs.
-  \item Memory has capacity and security risk. Save stable facts and proven procedures; skip raw dumps and temporary session details.
-  \item Procedural memory belongs in skills or repo instructions with review and permissions, not in unbounded chat history.
-\end{itemize}
-
-\textbf{Output.} Token budget plan.
-
-\subsection{Toolchain: Codex, OpenCode, Hermes, Claude/Cursor}
-
-\begin{longtable}{L{0.22\linewidth} L{0.68\linewidth}}
-\textbf{Tool} & \textbf{Role} \\
-\hline
-Codex & Coding work, multi-agent workflows, worktrees, skills, background automation, and PR-ready tasks. \\
-OpenCode & Build mode for development, Plan mode for restricted analysis, subagents, permissions, MCP tools, and skills. \\
-Hermes & Bounded memory, session search, skills, messaging, MCP, and defense-in-depth security controls. \\
-Claude/Cursor & Editor-integrated iteration and local developer ergonomics. \\
+\begin{longtable}{L{0.20\linewidth} L{0.29\linewidth} L{0.21\linewidth} L{0.15\linewidth}}
+\rowcolor{veoxblack}\textcolor{white}{\textbf{Module}} & \textcolor{white}{\textbf{Practice}} & \textcolor{white}{\textbf{Artifact}} & \textcolor{white}{\textbf{Gate}}\\
+AI engineering shift & Score repo readiness, proof routing, security, review capacity, release readiness, context discipline, and tool governance. & Maturity scorecard and repo baseline start. & No autonomy claim without owner and reviewer.\\
+Anti-vibe taxonomy & Classify an agent PR by security, business truth, contracts, verification, context/setup, and maintainability risk. & Top five risks in \path{templates/agent_risk_register.md}. & Every risk maps to a control or proof lane.\\
+Repo standard & Draft read-first files, owner cells, test maps, generated zones, hard blocks, and repair queue. & Agent-first repo baseline. & Generated outputs stay source-controlled and out of hand-edit workflows.\\
+Context and memory & Decide what the agent reads first, retrieves later, summarizes, or excludes. & Token budget and memory policy. & No raw secrets, transcripts, or private identities in memory.\\
+Tool permissions & Scope read, edit, shell, git, network, MCP, workers, commit, push, and approval policy by lane. & Tool permission matrix. & High-risk permissions require explicit approval.\\
+Model routing & Route repo audit, patch generation, review, security analysis, and executive summarization by data class, cost, latency, and proof need. & Model routing policy. & Data class and fallback model are explicit.\\
+Security and MCP & Define allowed tools, denied operations, secret handling, prompt-injection defense, data policy, and evidence. & Agent security policy. & MCP is treated as a power interface, not a trust boundary.\\
+Proof and release & Map changed paths to tests, evals, security scans, receipts, release gates, and rollback. & Proof lane map. & No false-green claim without receipt freshness.\\
+ZYAL contracts & Draft preview-first contract fields for identity, arming, capabilities, quality, evidence, budgets, model routing, rollback, and done criteria. & \path{templates/zyal_preview_runbook.md}. & Participant examples remain inert and preview-only.\\
+Practicum & Assemble the Day 1 proof capsule from the artifacts above. & Merge witness plus proof capsule. & Receipts, rollback path, and owner decision are visible.\\
 \end{longtable}
 
-\textbf{Output.} Tool permission matrix covering read, edit, shell, MCP, workers, commit, push, and approvals.
+\BreakSection{ZYAL Preview Contract}
 
-\subsection{Hosted Models, Open-Weight Models, LLM Servers}
+ZYAL is the flagship operating contract in this package. It makes the host own lifecycle, permissions, budgets, evidence, model routing, rollback, and done criteria while the model focuses on bounded task execution. OCAL remains useful only as legacy host-loop context.
 
-\textbf{Teaching points.}
-\begin{itemize}
-  \item Hosted frontier models are strong defaults for complex reasoning, code synthesis, and broad repo tasks.
-  \item Open-weight models can support local/on-prem workloads, cost control, data residency, specialized routing, and offline experimentation.
-  \item Model routing policy should consider task criticality, data sensitivity, latency, cost, context length, tool support, eval pass rate, and auditability.
-\end{itemize}
-
-\textbf{Output.} Model routing policy for repo audit, patch generation, code review, security analysis, and executive summarization.
-
-\subsection{Security, MCP, Synthetic Data, Guardrails}
-
-\textbf{Teaching points.}
-\begin{itemize}
-  \item MCP is a tool and context interface, not a security boundary.
-  \item Agent security starts with least privilege: scoped shell, edit, network, browser, secret, and MCP permissions.
-  \item Guardrails should cover prompt injection, PII, schema validity, restricted topics, tool-call policy, and output handling.
-  \item Synthetic data is useful for evals and demos, but it does not replace threat models or negative tests.
-\end{itemize}
-
-\textbf{Output.} Agent security policy.
-
-\subsection{JeRyu, VTI, Smart Testing, Git/CI/Release}
-
-\textbf{Teaching points.}
-\begin{itemize}
-  \item Smart test selection must be conservative and explainable.
-  \item A selected test plan needs confidence, changed paths, selected jobs, skipped jobs, fallback reasons, and receipt freshness.
-  \item Release gates require green upstream proof, canary or staging evidence, preflight, handoff artifacts, rollback, and cost stop conditions.
-  \item CI is not green because it passed; it is green when the right proof ran.
-\end{itemize}
-
-\textbf{Output.} Proof lane map.
-
-\subsection{OCAL Long-Running Agent Governance}
-
-\begin{longtable}{L{0.28\linewidth} L{0.62\linewidth}}
-\textbf{Topic} & \textbf{Required Teaching Point} \\
-\hline
-Host owns loop & The model never controls daemon lifecycle. \\
-Preview before arming & No execution without a separate human arming action. \\
-SQLite truth & Runtime state is durable; filesystem mirrors are generated. \\
-Budgets and circuit breakers & No unbounded swarms or infinite spend. \\
-Permissions & Shell, edit, git, MCP, and worker permissions are scoped by the host. \\
-Guardrails and constraints & Runtime-enforced, not prompt memory. \\
-Fan-out & Map-reduce uses max parallelism and isolation. \\
-Incubator & Hard tasks mature through scout, idea, critic, prototype, and review passes. \\
-Assertions & Structured output contracts make agent output checkable. \\
-CLI/API & Status, task listing, pause, resume, abort, and event streams make runs observable. \\
-Safety invariant & Participant examples stay preview-only unless an instructor explicitly approves a sandbox run. \\
+\begin{longtable}{L{0.20\linewidth} L{0.70\linewidth}}
+\rowcolor{veoxblack}\textcolor{white}{\textbf{Field}} & \textcolor{white}{\textbf{Expected Content}}\\
+Identity & Name, purpose, owner, reviewer, repo scope, business objective, and non-goals.\\
+Arming & Preview mode by default, separate human approval, and no participant-facing live arming line.\\
+Capabilities & Read, edit, shell, git, network, browser, MCP, and worker grants bounded by path, command, server, time, or budget.\\
+Quality & Proof lanes, tests, evals, review requirements, stale-receipt policy, and promotion gate.\\
+Evidence & Receipt paths, artifact paths, known gaps, skipped proof, and decision needed.\\
+Budgets & Wall time, token/model spend, parallelism, changed files, iterations, and cost ceiling.\\
+Models & Routing policy, allowed model classes, fallback model, and data-sensitivity rules.\\
+Rollback & Stop conditions, rollback trigger, recovery path, and human escalation.\\
+Done & Success criteria, archive/promote decision, and post-run handoff requirements.\\
 \end{longtable}
 
-\textbf{Output.} OCAL preview runbook. Core participant material uses inert sketches only.
+\BreakSection{Day 2 Execution Flow}
 
-\subsection{Day 1 Practicum}
+\textbf{Theme.} Move from operating system to impossible-project execution.
 
-Teams assemble a Day 1 proof capsule:
+Day 2 translates the controls from Day 1 into one real hard project. The goal is to split a large problem into disjoint work packets, prove each packet safely, and reduce the results into one integrated plan.
 
-\begin{itemize}
-  \item Repo baseline
-  \item Risk register
-  \item Token budget
-  \item Tool permissions
-  \item Model routing
-  \item Security policy
-  \item Proof lane map
-  \item OCAL preview runbook
-  \item Merge witness for one candidate change
-\end{itemize}
+\subsection{Schedule}
 
-\section{Day 2 Morning: Impossible-Project Operating Pattern}
-
-\textbf{Theme.} VEOX miracle-work teardown.
-
-The morning studies the operating pattern behind impossible agent-first work: research-to-code briefs, decomposition, bounded exploration, map-reduce execution, proof lanes, and leadership review. Treat miracle work as a teachable pattern, not an unsupported claim.
-
-\subsection{Day 2 Morning Schedule}
-
-\begin{longtable}{L{0.16\linewidth} L{0.47\linewidth} L{0.27\linewidth}}
-\textbf{Time} & \textbf{Module} & \textbf{Output} \\
-\hline
-8:30-9:00 & Day 1 recap and readiness gate & Control-plane checklist \\
-9:00-10:00 & How VEOX sets up impossible projects & Research-to-code brief \\
-10:00-10:45 & Miracle-work teardown & Execution pattern library \\
-11:00-11:45 & Multi-agent map-reduce engineering & Task cell graph \\
-11:45-12:30 & Long-running work that runs forever responsibly & OCAL/Jankurai/JeRyu operating model \\
-12:30-1:00 & Certification challenge & Evidence review \\
+\begin{longtable}{L{0.14\linewidth} L{0.48\linewidth} L{0.28\linewidth}}
+\HeaderRow{Time}{Module}{Output}
+8:30-9:00 & Readiness gate & Go/no-go decision\\
+9:00-10:00 & Research-to-code brief & Invariant map\\
+10:00-11:30 & Scoping and work packets & Packet graph\\
+11:30-12:15 & Reducer and review model & Reducer policy\\
+1:00-2:30 & Parallel implementation cells & Draft PRs or patches\\
+2:30-3:15 & Verification and evidence & Evidence receipts\\
+3:15-4:15 & Release and rollback planning & Ship/rollback dossier\\
+4:15-5:00 & Leadership review & Executive decision memo\\
+5:00-5:45 & Final handoff & 7-day and 30-day plan\\
 \end{longtable}
 
-\subsection{Readiness Gate}
+\subsection{Execution Blocks}
 
-Teams review whether Day 1 controls are sufficient to permit agent work:
-
-\begin{itemize}
-  \item Is there a training branch or sandbox?
-  \item Are secrets and regulated data excluded?
-  \item Are write scopes bounded?
-  \item Are proof commands known?
-  \item Are stop conditions defined?
-  \item Is there a human owner for promotion?
-\end{itemize}
-
-\subsection{Research-to-Code Brief}
-
-Start with a research-to-code brief, not a task list. Identify invariants, protocols, APIs, and acceptance evidence before agents implement. Split unknowns into scout work, not implementation work.
-
-\subsection{Execution Pattern Library}
-
-\begin{itemize}
-  \item Control plane first
-  \item Small disjoint cells
-  \item Parallel exploration before implementation
-  \item Contract and invariant extraction
-  \item Proof lane before patch
-  \item Reducer owns integration
-  \item Leadership review asks for evidence, not status theater
-\end{itemize}
-
-\subsection{Multi-Agent Map-Reduce Engineering}
-
-\begin{itemize}
-  \item Map tasks must have disjoint write scopes.
-  \item Workers need ownership, forbidden paths, dependencies, stop conditions, and proof commands.
-  \item Reducers integrate findings or patches and reject work without receipts.
-  \item Parallelism is capped by review capacity and merge conflict risk.
-\end{itemize}
-
-\subsection{Certification Challenge}
-
-Teams present a five-minute evidence review:
-
-\begin{itemize}
-  \item The work is bounded.
-  \item The agent has least privilege.
-  \item The repo has proof lanes.
-  \item The data is safe.
-  \item The release or rollback path is known.
-  \item The next human decision is explicit.
-\end{itemize}
-
-\section{Day 2 Afternoon: Convert Impossible Project Into Executable Work}
-
-\subsection{Day 2 Afternoon Schedule}
-
-\begin{longtable}{L{0.16\linewidth} L{0.47\linewidth} L{0.27\linewidth}}
-\textbf{Time} & \textbf{Sprint} & \textbf{Output} \\
-\hline
-1:00-1:30 & Project intake and triage & Project dossier \\
-1:30-2:15 & System and risk map & Architecture/risk map \\
-2:15-3:15 & Map-reduce decomposition & Disjoint work packets \\
-3:15-4:00 & Repo retrofit plan & Agent-first migration plan \\
-4:00-5:00 & First agent-ready task packets & Work packets and proof lanes \\
-5:00-5:45 & Leadership review & 30-day execution plan \\
+\begin{longtable}{L{0.22\linewidth} L{0.48\linewidth} L{0.20\linewidth}}
+\HeaderRow{Block}{Required Work}{Stop Condition}
+Readiness gate & Confirm business objective, non-goals, repo boundaries, owner, reviewer, proof lanes, security risks, and rollback or do-not-ship condition. & Stop if the work needs production credentials or lacks a safe branch.\\
+Research-to-code brief & Write systems, invariants, assumptions, unknowns, data class, proof commands, and decision points before implementation. & Brief must identify at least one rollback trigger.\\
+Scoping and packets & Create disjoint packet descriptions with read-first files, forbidden paths, owner, output, proof lane, and stop condition. & No overlapping write scopes without reducer control.\\
+Reducer model & Define reducer authority, conflict policy, negative memory, proof rejection, and promotion gates. & No packet is promoted without receipts.\\
+Implementation cells & Produce draft PRs, patches, or implementation plans for bounded cells. & No cell edits generated zones by hand.\\
+Verification & Capture commands run, exit codes, artifacts, changed paths, skipped proof, and rerun path. & Evidence names what was skipped.\\
+Release and rollback & Build version, data, security, monitoring, rollout, rollback, and human approval evidence. & If rollback is unclear, do not ship.\\
+Leadership review & Present business outcome, risk posture, proof posture, review capacity, and investment decision. & Evidence must be visible.\\
+Final handoff & Complete 7-day and 30-day plan with owners, proof lanes, receipts, risks, stop conditions, and decisions. & Names what changes, by whom, and with what proof.\\
 \end{longtable}
 
-\subsection{Afternoon Outputs}
+\BreakSection{Labs}
 
-By the end of Day 2, each team should have:
-
-\begin{itemize}
-  \item Impossible-project dossier
-  \item At least three disjoint work packets
-  \item Proof lane map for each packet
-  \item One reducer/integration packet
-  \item Security and data safety notes
-  \item Stop conditions
-  \item 30-day execution plan
-\end{itemize}
-
-\section{Optional Day 3: Impossible Project Execution Dojo}
-
-\begin{longtable}{L{0.16\linewidth} L{0.47\linewidth} L{0.27\linewidth}}
-\textbf{Time} & \textbf{Module} & \textbf{Output} \\
-\hline
-8:30-9:00 & Project readiness gate & Go/no-go \\
-9:00-10:30 & Parallel research and exploration agents & Findings packets \\
-10:45-12:00 & First scoped implementation cells & Draft PRs or patches \\
-1:00-2:30 & Verification, proof lanes, OCAL guarded daemons & Evidence receipts \\
-2:45-4:00 & Reduce phase & Integrated plan or patch \\
-4:00-5:00 & Release and rollback planning & Ship/rollback dossier \\
-5:00-5:45 & Final handoff & 7-day and 30-day execution plan \\
+\begin{longtable}{L{0.30\linewidth} L{0.36\linewidth} L{0.24\linewidth}}
+\HeaderRow{Lab}{Purpose}{Done When}
+\path{lab_01_repo_audit.md} & Audit read-first files, ownership, proof lanes, generated zones, and repair gaps. & Top five gaps have owner and proof command.\\
+\path{lab_02_context_token_budget.md} & Design a bounded context pack and exclusion policy. & Sensitive data is excluded and retention rules are known.\\
+\path{lab_03_tool_permissions.md} & Create least-privilege profiles for planning, building, reviewing, release prep, and long-running work. & Risky permissions have approval rules.\\
+\path{lab_04_zyal_zero_trust_runbook.md} & Design a preview-only ZYAL runbook with budgets, stops, permissions, fan-out, and reducer policy. & Runbook is inert and cannot affect a production repo.\\
+\path{lab_05_impossible_project_map_reduce.md} & Convert a large ambiguous project into bounded work packets. & Packets are disjoint and reducer can reject unproved work.\\
+\path{lab_06_mcp_security_threat_model.md} & Inventory MCP servers, auth, data class, approval, revocation, and evidence. & Sensitive servers have explicit owner and approval.\\
+\path{lab_07_skills_memory_governance.md} & Classify reusable knowledge across skills, memory, repo instructions, and do-not-store data. & Secrets and private data are excluded.\\
+\path{lab_08_eval_harness_and_synthetic_data.md} & Design golden, adversarial, and synthetic eval cases. & Harness has a threshold and at least one failing case.\\
+\path{lab_09_zyal_hypothesis_tournament.md} & Test competing approaches through lanes, critic, reducer, and promotion rules. & Receipts are mandatory and reducer decision is explicit.\\
 \end{longtable}
 
-\section{Labs}
+\BreakSection{Templates}
 
-\subsection{Lab 01: Repo Audit}
-Identify whether a repo is ready for agent-first delivery and produce a repair queue for the highest-risk gaps.
-
-\textbf{Done when:} top five repo-readiness gaps are known, each gap has an owner and proof command, and no production secrets or private data were copied into the lab artifact.
-
-\subsection{Lab 02: Context and Token Budget}
-Design a context plan that lets agents work quickly without pasting large, private, stale, or irrelevant material into the prompt.
-
-\textbf{Done when:} the agent can start with a bounded context pack, sensitive data is excluded, and evidence-retention rules are known.
-
-\subsection{Lab 03: Tool Permissions}
-Create least-privilege permission profiles for planning, building, reviewing, release preparation, and long-running work.
-
-\textbf{Done when:} no agent has broader authority than its lane requires, dangerous commands have explicit approval requirements, and MCP/secrets have a clear policy.
-
-\subsection{Lab 04: OCAL Daemon Design}
-Design a preview-only long-running agent runbook. This lab does not arm or execute a daemon.
-
-\textbf{Done when:} the runbook is preview-only, host lifecycle ownership is explicit, budgets are defined, and no real repo can be affected.
-
-\subsection{Lab 05: Impossible Project Map-Reduce}
-Convert a large ambiguous project into bounded work packets that can be safely assigned to agents and reduced into a coherent execution plan.
-
-\textbf{Done when:} packets can be assigned independently, write scopes do not overlap, each packet has proof and stop conditions, and the reducer can reject unproved work.
-
-\section{Templates}
-
-The package includes reusable templates for:
-
-\begin{itemize}
-  \item Agent risk register
-  \item Agent-first repo baseline
-  \item Proof lane map
-  \item Merge witness
-  \item OCAL preview runbook
-  \item Impossible project dossier
-  \item Executive 30/60/90 plan
-\end{itemize}
-
-\section{Survey Basis}
-
-The curriculum is informed by 257 survey responses. Public outputs use aggregate findings only.
-
-\begin{longtable}{L{0.58\linewidth} L{0.18\linewidth} L{0.18\linewidth}}
-\textbf{Topic Interest} & \textbf{Responses} & \textbf{Share} \\
-\hline
-Building the agent-first company: products, OS, and automation & 106 & 41.2\% \\
-Designing codebases where AI agents naturally perform better & 75 & 29.2\% \\
-Preparing for superhuman code volume without drowning in review debt & 43 & 16.7\% \\
-Stopping vibe-coding chaos with agent-friendly exception architecture & 26 & 10.1\% \\
+\begin{longtable}{L{0.33\linewidth} L{0.57\linewidth}}
+\rowcolor{veoxblack}\textcolor{white}{\textbf{Template}} & \textcolor{white}{\textbf{Workshop Use}}\\
+\path{agent_risk_register.md} & Make prompt injection, secrets, overbroad agency, false-green CI, generated drift, review debt, release chaos, and cost runaway visible and owned.\\
+\path{agent_first_repo_baseline.md} & Capture read-first files, owner map draft, test map draft, generated zones, hard blocks, and repairs.\\
+\path{proof_lane_map.md} & Route changed paths to proof, commands, artifacts, and receipt requirements.\\
+\path{merge_witness.md} & Make scope, proof, risk review, rollback, and decision evidence reviewable.\\
+\path{zyal_preview_runbook.md} & Design preview-only long-running work before execution.\\
+\path{impossible_project_dossier.md} & Convert a large project into objective, systems, invariants, packets, reducer, and plans.\\
+\path{executive_30_60_90.md} & Convert leadership interest into funded 30/60/90 operating change.\\
+\path{agent_platform_operating_model.md} & Define roles, surfaces, controls, and governance cadence.\\
+\path{mcp_server_registry.md} & Govern MCP ownership, purpose, auth, data class, approval, and revocation.\\
+\path{skill_governance_record.md} & Govern reusable procedural knowledge, triggers, tools, tests, promotion, and quarantine.\\
+\path{model_routing_policy.md} & Route tasks by model, data class, context limit, cost ceiling, fallback, and notes.\\
+\path{eval_harness_plan.md} & Make evaluations repeatable with golden tasks, adversarial cases, scoring, thresholds, and rerun command.\\
+\path{red_team_scenarios.md} & Stress prompt injection, malicious docs, MCP overreach, secret exposure, tool abuse, and cost runaway.\\
+\path{day1_proof_capsule.md} & Capture the Day 1 proof set and receipt fields in one artifact.\\
 \end{longtable}
 
-Criticality average among answered responses was 7.35, median was 8, and 52.2\% of answered responses scored the agent-first codebase concept 8-10.
+\BreakSection{Certification}
 
-\section{Source Spine}
+Completion is scored with \path{certification_rubric.md}. Pass requires all gates to pass and a total score of at least 28/40 across repo readiness, tool permissions, context discipline, proof lane mapping, security posture, release safety, skills/memory governance, and eval hygiene.
 
+\textbf{Hard fail gates.}
 \begin{itemize}
-  \item OCAL: host-owned long-running daemon governance.
-  \item Jankurai: agent-first repo standard, proof lanes, merge witnesses, and failure catalog.
-  \item JeRyu: agent-native Git/test/release control plane, VTI, proof receipts, and release gates.
-  \item AIMakerspace9: agents, memory, deep agents, research, evals, MCP, hosted/open models, guardrails.
-  \item OpenCode, Hermes, and OpenAI public docs: current tool roles, permissions, memory, skills, and model-routing context.
+  \item Live arming line in participant materials
+  \item Production secret exposure
+  \item Unbounded authority without named owner
+  \item No proof lane for risky work
+  \item Merge without evidence
+  \item Generated-zone hand edit
 \end{itemize}
 
-\section{Final Validation}
+\BreakSection{AIMakerspace9 Placement Signal}
 
-Participants should be able to explain:
+AIMakerspace9 is a reference library, not a participant handout. Relevant ideas land where they strengthen an artifact:
 
-\begin{itemize}
-  \item What changed from normal AI coding to agent-first delivery
-  \item Which proof lane applies to a changed path
-  \item Which actions the agent may and may not take
-  \item Where generated code is allowed to change
-  \item How a merge witness supports review
-  \item How memory and skills are governed
-  \item Why long-running agents require host-owned lifecycle and circuit breakers
-  \item How an impossible project becomes disjoint packets and reducer work
-\end{itemize}
+\begin{longtable}{L{0.30\linewidth} L{0.60\linewidth}}
+\rowcolor{veoxblack}\textcolor{white}{\textbf{Source Thread}} & \textcolor{white}{\textbf{Curriculum Home}}\\
+Vibe Check & Day 1 opening, anti-vibe taxonomy, certification rubric.\\
+Retrieval and Agentic RAG & Context control, token budget, proof lanes, retrieval diagnostics, and future retrieval labs.\\
+Agent Loop and Multi-Agent Apps & Toolchain foundations, packet graph, reducer model, and map-reduce execution.\\
+Memory and Deep Agents & Skills/memory governance, field manual, ZYAL preview contract, and optional guarded runs.\\
+Deep Research & Day 2 research-to-code brief and scout packets.\\
+Synthetic Data and Evals & Eval harness lab and certification scoring.\\
+MCP Connectors and A2A & MCP threat model, server registry, approval policy, and future multi-agent coordination.\\
+LLM Servers and Guardrails & Model routing, executive budget decisions, red-team scenarios, and safety gates.\\
+\end{longtable}
+
+\BreakSection{Final Validation}
+
+Participants should be able to explain what changed from normal AI coding to agent-first delivery; which proof lane applies to a changed path; which actions the agent may and may not take; where generated code is allowed to change; how a merge witness supports review; how memory and skills are governed; why long-running work requires host-owned lifecycle and circuit breakers; and how an impossible project becomes disjoint packets and reducer work.
+
+\textbf{Instructor note.} Lead instructors are Jepson Taylor and Chris Brousseau. Keep the room moving, treat demos as proof, and use receipts plus stop conditions to keep the firehose safe.
 
 \end{document}
